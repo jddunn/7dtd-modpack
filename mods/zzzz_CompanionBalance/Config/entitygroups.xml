@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- K9 strays: 1 real entry against 24 "none", so a pine-forest area rolls a stray dog 4% of the time, once a week. -->
+<configs>
+	<append xpath="/entitygroups/entitygroup[@name='K9WildCompanions']"><e n="none" p="24"/></append>
+</configs>

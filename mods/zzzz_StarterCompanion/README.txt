@@ -11,9 +11,13 @@ Heal / revive:  hold a bandage, first aid bandage or first aid kit and right-cli
                 It only heals by itself while resting at its own bed (K9 Dog Bed block).
 Orders:         its wheel: Follow, Stay, Guard me, Guard here, Return home, Hunt, Search loot,
                 Go passive / Enable combat (passive = follows you but never fights).
+                Tip: a fighting dog pulls the zombies it bites onto itself. Choose Go passive
+                to sneak through buildings or when you want to fight alone.
 Needs:          food and water (feed it, or give it K9 Food and Water Bowls at home).
-Strength:       100 HP, 10 damage per bite (set by zzzz_CompanionBalance). It grows slowly
-                through training books and gear, never into a tank.
+Strength:       arrives hurt, at 100 of 200-230 HP; bites for 10 and only starts fights within
+                about 6 m (it always defends you within 4.5 m). Zombies deal it 65% damage and it
+                never dies: it is downed and you revive it with a bandage. It grows slowly with
+                training books and gear.
 
 It happens once per new character (onSelfFirstSpawn), not on respawn. In multiplayer every
 player who joins for the first time gets their own dog.

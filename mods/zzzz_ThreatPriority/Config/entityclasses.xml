@@ -9,16 +9,21 @@
 	list contained, so zombies ignored it even while it was biting them.
 
 	Now:
-	- Hired survivors (EntityNPC) and the dog / animals (EntityAnimal) are noticed only within 4 m: zombies come for
-	  you, and turn on a companion that is right next to them or in their way.
+	- Hired survivors (EntityNPC) and the dog / animals (EntityAnimal) are noticed only within a FIXED 4 m (a negative
+	  value is fixed metres; a positive one grows with feral sense, to about 10 m at night): zombies come for you,
+	  and turn on a companion that is right next to them or in their way.
 	- Any zombie that is hurt by a survivor or the dog fights back (SetAsTargetIfHurt now includes both).
-	- Bandits and players unchanged (0-XNPCCore values). ApproachAndAttackTarget already allows EntityAnimal targets.
+	- Players unchanged. The pack's bandits are EntityNPC to the game (SCore EntityAliveSDXV4), so zombies treat them
+	  like hires: noticed within 4 m, or when they attack. The EntityBandit entry matches nothing this pack spawns.
+	- A dog in combat mode that bites a zombie pulls it onto itself through K9's own code (up to 8 m, 12 m once
+	  bitten), past this rule; "Go passive" on the dog's wheel avoids that.
+	- ApproachAndAttackTarget already allows EntityAnimal targets.
 -->
 <configs>
 	<set xpath="/entity_classes/entity_class[@name='zombieTemplateMale']/property[@name='AITarget']/@value">
 		SetAsTargetIfHurt class=EntityPlayer,EntityBandit,EntityEnemyAnimal,EntityNPC,EntityAnimal|
 		BlockingTargetTask|
 		SetNearestCorpseAsTarget flags=edible|
-		SetNearestEntityAsTarget class=EntityPlayer,0,0,EntityBandit,0,-10,EntityNPC,0,4,EntityAnimal,0,4|
+		SetNearestEntityAsTarget class=EntityPlayer,0,0,EntityBandit,0,-10,EntityNPC,0,-4,EntityAnimal,0,-4|
 	</set>
 </configs>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xml>
+	<Name value="zzzz_WeatherTweaks" />
+	<DisplayName value="Weather Tweaks (calmer Atmospheric Weather)" />
+	<Description value="Turns off Atmospheric Weather's wasteland horde fog (an uncapped zombie spawner) and the dizzy sway and constant geiger clicks of the wasteland storm. Requires AtmosphericWeather." />
+	<Author value="7DTD mod pack" />
+	<Version value="1.0.0" />
+	<Website value="" />
+</xml>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	Atmospheric Weather's "horde_fog" weather (wasteland only) makes its DLL keep spawning and refilling up to 64
+	blood-moon-flagged zombies (sprinting, about half radiated, charged or infernal) outside WalkerSim's cap and the
+	game's Max Zombies, at any gamestage: an uncapped blood moon in the middle of an ordinary day.
+	Probability 0 means the weather is never chosen; the rest of the weather mod is untouched.
+-->
+<configs>
+	<set xpath="/worldgeneration/biomes/biome[@name='wasteland']/weather[@name='horde_fog']/@prob">0</set>
+</configs>

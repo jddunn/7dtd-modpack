@@ -94,7 +94,7 @@
   {
    "file": "0-XNPCCore/Config/Settings.xml",
    "find": "<PlayerDamage>0.5</PlayerDamage>",
-   "replace": "<PlayerDamage>0.6</PlayerDamage>",
+   "replace": "<PlayerDamage>0.7</PlayerDamage>",
    "expect": 1
   },
   {
@@ -239,6 +239,24 @@
    "file": "AGF-V3-SERVER-1HUDPlus-v6.6.2/Config/XUi_InGame/templates.xml",
    "find": "<sprite depth=\"7\" name=\"itemIcon\" width=\"${-11+cell_size}\" height=\"${-11+cell_size}\" atlas=\"ItemIconAtlas\" sprite=\"{itemicon}\" pivot=\"center\" foregroundlayer=\"true\" color=\"{iconcolor}\"",
    "replace": "<sprite depth=\"7\" name=\"itemIcon\" width=\"${-11+cell_size}\" height=\"${-11+cell_size}\" atlas=\"ItemIconAtlas\" sprite=\"{itemicon}\" pivot=\"center\" foregroundlayer=\"true\" color=\"{iconcolor}\" globalopacitymod=\"0\"",
+   "expect": 1
+  },
+  {
+   "file": "0-XNPCCore/Config/Settings.xml",
+   "find": "<PerkRankCap>3</PerkRankCap>",
+   "replace": "<PerkRankCap>1</PerkRankCap>",
+   "expect": 1
+  },
+  {
+   "file": "0-XNPCCore/Config/Settings.xml",
+   "find": "<GraceSeconds>60</GraceSeconds>",
+   "replace": "<GraceSeconds>20</GraceSeconds>",
+   "expect": 1
+  },
+  {
+   "file": "AtmosphericWeather/Config.json",
+   "find": "\"EnableCameraRoll\": true",
+   "replace": "\"EnableCameraRoll\": false",
    "expect": 1
   }
  ]

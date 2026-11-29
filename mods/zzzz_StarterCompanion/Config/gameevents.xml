@@ -34,7 +34,7 @@
 
 			<action class="AddChatMessage">
 				<property name="phase" value="1" />
-				<property name="text" value="[c8a96e]Keep it alive:[-] hold a bandage or first aid item and right-click the dog to heal or revive it. Its wheel has Follow, Stay, Guard and Go passive." />
+				<property name="text" value="[c8a96e]Keep it alive:[-] hold a bandage or first aid item and right-click the dog to heal or revive it. Its wheel has Follow, Stay, Guard and Go passive. Tip: a fighting dog pulls the zombies it bites onto itself; choose Go passive to sneak." />
 			</action>
 		</action_sequence>
 	</append>

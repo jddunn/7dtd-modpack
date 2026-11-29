@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	Wasteland storm: keep the tint, blur, phantom footsteps, slow and damage that carry the tension, but drop the
+	"drunk" camera sway (every ~17 s outdoors) and thin the in-head geiger clicks from a 25% roll per second
+	(about 15 a minute, indoors too) to 8% (about 5 a minute).
+	Atmospheric Weather's wind camera roll is switched off separately, in its Config.json (see patches.json).
+-->
+<configs>
+	<remove xpath="/buffs/buff[@name='buffWasteland_Storm']//triggered_effect[@action='AddBuff'][@buff='buffWastelandDizzy']"/>
+	<set xpath="/buffs/buff[@name='buffWasteland_Storm']//triggered_effect[@sound='buff_geiger_counter']/requirement[@name='RandomRoll']/@value">8</set>
+</configs>

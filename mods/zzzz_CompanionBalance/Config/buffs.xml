@@ -15,4 +15,11 @@
 	<set xpath="/buffs/buff[@name='drDroneAssaultSupport']/effect_group/passive_effect[@name='RoundsPerMinute']/@value">0.05</set>
 	<set xpath="/buffs/buff[@name='drDroneAssaultSupportPlus']/effect_group/passive_effect[@name='RoundsPerMinute']/@value">0.1</set>
 
+	<!-- Kitsune Kitchen health regeneration down to medical-item scale (durations, stamina and resist unchanged):
+	     Feast 1.5 HP/s for 45 min (4050 HP) to 0.25 (675 HP); Hearty 1 to 0.15; Herbal Remedy 0.5 to 0.15; Refreshed 0.5 to 0.1. -->
+	<set xpath="/buffs/buff[@name='buffKKFeast']/effect_group/passive_effect[@name='HealthChangeOT']/@value">0.25</set>
+	<set xpath="/buffs/buff[@name='buffKKHearty']/effect_group/passive_effect[@name='HealthChangeOT']/@value">0.15</set>
+	<set xpath="/buffs/buff[@name='buffKKHerbalRemedy']/effect_group/passive_effect[@name='HealthChangeOT']/@value">0.15</set>
+	<set xpath="/buffs/buff[@name='buffKKRefreshed']/effect_group/passive_effect[@name='HealthChangeOT']/@value">0.1</set>
+
 </configs>

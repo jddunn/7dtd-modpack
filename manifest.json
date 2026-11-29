@@ -159,20 +159,6 @@
    "size": 4964
   },
   {
-   "folder": "AGF-V3-SERVER-2BMCounter-v4.0.3",
-   "name": "Blood Moon Counter",
-   "version": "4.0.3",
-   "author": "AuroraGiggleFairy",
-   "category": "UI: Days until blood moon",
-   "homepage": "https://auroragigglefairy.github.io/",
-   "source": {
-    "type": "url",
-    "url": "https://github.com/AuroraGiggleFairy/AuroraGiggleFairy.github.io/raw/main/04_DownloadZips/AGF-V3-SERVER-2BMCounter.zip"
-   },
-   "sha256": "5d4dd34aa4757e1a62015b3f92fd79e5c3ef5524a9007d65f4779c0adb27ffab",
-   "size": 5173
-  },
-  {
    "folder": "AGF-V3-SERVER-TinyBuffsPopUp-v2.0.1",
    "name": "Tiny Buffs Pop-Up",
    "version": "2.0.1",

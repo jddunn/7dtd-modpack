@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	K9 Companion spawned an adoptable stray German Shepherd in every biome, and K9 has no limit on dogs per player,
+	so the starter dog would soon have company. Strays now appear only in the pine forest, and rarely (see
+	entitygroups.xml), as a safety net in case the starter dog is lost before you adopt it.
+-->
+<configs>
+	<remove xpath="/spawning/biome[@name!='pine_forest']/spawn[@id='k9wild01']"/>
+	<set xpath="/spawning/biome[@name='pine_forest']/spawn[@id='k9wild01']/@respawndelay">7</set>
+</configs>

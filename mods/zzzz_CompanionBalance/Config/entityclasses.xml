@@ -60,8 +60,11 @@
 	</append>
 
 	<!-- ============ K9 Companion ============ -->
-	<!-- Patched from here because K9Companion hashes its own Config files (Official-files.manifest). -->
+	<!-- Patched from here because K9Companion hashes its own Config files (Official-files.manifest).
+	     HealthMax 100 only sets the health the stray arrives with (it is hurt and needs a bandage): K9's own code
+	     sets the real maximum to 200 + 10 per coat quality, growing with training. SightRange 6: the dog only
+	     starts fights within about 6 m; K9 always defends you against zombies within 4.5 m. -->
 	<set xpath="/entity_classes/entity_class[@name='k9CompanionTest']/effect_group[@name='K9 Test Stats']/passive_effect[@name='HealthMax']/@value">100</set>
-	<set xpath="/entity_classes/entity_class[@name='k9CompanionTest']/property[@name='SightRange']/@value">14</set>
+	<set xpath="/entity_classes/entity_class[@name='k9CompanionTest']/property[@name='SightRange']/@value">6</set>
 
 </configs>
