@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xml>
+	<Name value="zzzz_RareHumans" />
+	<DisplayName value="Rare Humans (bandits and survivors)" />
+	<Description value="Makes 0-XNPCCore bandits a rare daytime encounter that gets past WalkerSim2, makes hireable survivors rare, removes the NPC mod's extra wildlife. Requires 0-XNPCCore." />
+	<Author value="7DTD mod pack" />
+	<Version value="1.0.0" />
+	<Website value="" />
+</xml>

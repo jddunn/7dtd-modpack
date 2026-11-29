@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xml>
+	<Name value="zzzz_CompanionBalance" />
+	<DisplayName value="Companion Balance (hired survivors, pets, drones)" />
+	<Description value="Retunes NPCCore hires, Chaotic's Beastmaster pets, K9 Companion and Zae's Epic Drones so companions help but never carry the fight. Loads last. See README.txt." />
+	<Author value="Local balance patch" />
+	<Version value="1.1.0" />
+	<Website value="" />
+</xml>

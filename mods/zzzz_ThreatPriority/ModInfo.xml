@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xml>
+	<Name value="zzzz_ThreatPriority" />
+	<DisplayName value="Threat Priority (zombies hunt the player)" />
+	<Description value="Zombies go for the player first; companions (hired survivors, the dog) are attacked when within about 4 m or when they hurt a zombie. Loads after 0-XNPCCore." />
+	<Author value="7DTD mod pack" />
+	<Version value="1.0.0" />
+	<Website value="" />
+</xml>

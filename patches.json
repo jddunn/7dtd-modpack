@@ -1,0 +1,245 @@
+{
+ "note": "Literal line edits applied by install.ps1 to the authors' own files after download. find/replace are whole trimmed lines; expect = occurrences in the version this pack was tested with.",
+ "patches": [
+  {
+   "file": "0-XNPCCore/Config/Settings.xml",
+   "find": "<GunBurstTargetRpsAuto>2.0</GunBurstTargetRpsAuto>",
+   "replace": "<GunBurstTargetRpsAuto>1.5</GunBurstTargetRpsAuto>",
+   "expect": 1
+  },
+  {
+   "file": "0-XNPCCore/Config/Settings.xml",
+   "find": "<GunBurstTargetRpsSemi>1.5</GunBurstTargetRpsSemi>",
+   "replace": "<GunBurstTargetRpsSemi>1.0</GunBurstTargetRpsSemi>",
+   "expect": 1
+  },
+  {
+   "file": "0-XNPCCore/Config/Settings.xml",
+   "find": "<HealthPerLevel>0.03</HealthPerLevel>",
+   "replace": "<HealthPerLevel>0.02</HealthPerLevel>",
+   "expect": 1
+  },
+  {
+   "file": "0-XNPCCore/Config/Settings.xml",
+   "find": "<DamagePerLevel>0.02</DamagePerLevel>",
+   "replace": "<DamagePerLevel>0.01</DamagePerLevel>",
+   "expect": 1
+  },
+  {
+   "file": "0-XNPCCore/Config/Settings.xml",
+   "find": "<AimErrorAtLevel1>2</AimErrorAtLevel1>",
+   "replace": "<AimErrorAtLevel1>3</AimErrorAtLevel1>",
+   "expect": 1
+  },
+  {
+   "file": "0-XNPCCore/Config/Settings.xml",
+   "find": "<AimErrorAtMaxLevel>1</AimErrorAtMaxLevel>",
+   "replace": "<AimErrorAtMaxLevel>2</AimErrorAtMaxLevel>",
+   "expect": 1
+  },
+  {
+   "file": "0-XNPCCore/Config/Settings.xml",
+   "find": "<HealthRegenPerSecond>0.2</HealthRegenPerSecond>",
+   "replace": "<HealthRegenPerSecond>0</HealthRegenPerSecond>",
+   "expect": 1
+  },
+  {
+   "file": "0-XNPCCore/Config/Settings.xml",
+   "find": "<SelfHealHealthPercent>70</SelfHealHealthPercent>",
+   "replace": "<SelfHealHealthPercent>50</SelfHealHealthPercent>",
+   "expect": 1
+  },
+  {
+   "file": "0-XNPCCore/Config/Settings.xml",
+   "find": "<SelfHealCooldownSeconds>30</SelfHealCooldownSeconds>",
+   "replace": "<SelfHealCooldownSeconds>60</SelfHealCooldownSeconds>",
+   "expect": 1
+  },
+  {
+   "file": "0-XNPCCore/Config/Settings.xml",
+   "find": "<PowerAttackMinSwings>3</PowerAttackMinSwings>",
+   "replace": "<PowerAttackMinSwings>5</PowerAttackMinSwings>",
+   "expect": 1
+  },
+  {
+   "file": "0-XNPCCore/Config/Settings.xml",
+   "find": "<PowerAttackMaxSwings>6</PowerAttackMaxSwings>",
+   "replace": "<PowerAttackMaxSwings>9</PowerAttackMaxSwings>",
+   "expect": 1
+  },
+  {
+   "file": "0-XNPCCore/Config/Settings.xml",
+   "find": "<BagMaxMedical>5</BagMaxMedical>",
+   "replace": "<BagMaxMedical>2</BagMaxMedical>",
+   "expect": 1
+  },
+  {
+   "file": "0-XNPCCore/Config/Settings.xml",
+   "find": "<RegenPerSecond>0.5</RegenPerSecond>",
+   "replace": "<RegenPerSecond>0.03</RegenPerSecond>",
+   "expect": 1
+  },
+  {
+   "file": "0-XNPCCore/Config/Settings.xml",
+   "find": "<DamageBonus>0.2</DamageBonus>",
+   "replace": "<DamageBonus>0.1</DamageBonus>",
+   "expect": 1
+  },
+  {
+   "file": "0-XNPCCore/Config/Settings.xml",
+   "find": "<DamageResist>0.1</DamageResist>",
+   "replace": "<DamageResist>0.05</DamageResist>",
+   "expect": 1
+  },
+  {
+   "file": "0-XNPCCore/Config/Settings.xml",
+   "find": "<PlayerDamage>0.5</PlayerDamage>",
+   "replace": "<PlayerDamage>0.6</PlayerDamage>",
+   "expect": 1
+  },
+  {
+   "file": "0-XNPCCore/Config/Settings.xml",
+   "find": "<BuyMaxMedical>10</BuyMaxMedical>",
+   "replace": "<BuyMaxMedical>3</BuyMaxMedical>",
+   "expect": 1
+  },
+  {
+   "file": "0-XNPCCore/Config/Settings.xml",
+   "find": "<HiresThrow>true</HiresThrow>",
+   "replace": "<HiresThrow>false</HiresThrow>",
+   "expect": 1
+  },
+  {
+   "file": "0-XNPCCore/Config/modconfig.xml",
+   "find": "<EngageContactRadius>2.5</EngageContactRadius>",
+   "replace": "<EngageContactRadius>3</EngageContactRadius>",
+   "expect": 1
+  },
+  {
+   "file": "0-XNPCCore/Config/modconfig.xml",
+   "find": "<EngageNearRadius>5</EngageNearRadius>",
+   "replace": "<EngageNearRadius>3</EngageNearRadius>",
+   "expect": 1
+  },
+  {
+   "file": "0-XNPCCore/Config/modconfig.xml",
+   "find": "<EngageReleaseRadius>7</EngageReleaseRadius>",
+   "replace": "<EngageReleaseRadius>5</EngageReleaseRadius>",
+   "expect": 1
+  },
+  {
+   "file": "0-XNPCCore/Config/modconfig.xml",
+   "find": "<EngageNearRangedRadius>20</EngageNearRangedRadius>",
+   "replace": "<EngageNearRangedRadius>8</EngageNearRangedRadius>",
+   "expect": 1
+  },
+  {
+   "file": "0-XNPCCore/Config/modconfig.xml",
+   "find": "<EngageNearRangedReleaseRadius>22</EngageNearRangedReleaseRadius>",
+   "replace": "<EngageNearRangedReleaseRadius>10</EngageNearRangedReleaseRadius>",
+   "expect": 1
+  },
+  {
+   "file": "ChaoticBeastmaster/ChaoticBeastmaster.cfg",
+   "find": "MaxOwnedPets=5",
+   "replace": "MaxOwnedPets=0",
+   "expect": 1
+  },
+  {
+   "file": "ChaoticBeastmaster/ChaoticBeastmaster.cfg",
+   "find": "PetHealthScale=1.5",
+   "replace": "PetHealthScale=0.5",
+   "expect": 1
+  },
+  {
+   "file": "ChaoticBeastmaster/ChaoticBeastmaster.cfg",
+   "find": "PetKillXPScale=1",
+   "replace": "PetKillXPScale=0.25",
+   "expect": 1
+  },
+  {
+   "file": "WalkerSim2/WalkerSim.xml",
+   "find": "<MaxSpawnedZombies>75%</MaxSpawnedZombies>",
+   "replace": "<MaxSpawnedZombies>50%</MaxSpawnedZombies>",
+   "expect": 1
+  },
+  {
+   "file": "WalkerSim2/WalkerSim.xml",
+   "find": "<PopulationStartPercent>10</PopulationStartPercent>",
+   "replace": "<PopulationStartPercent>25</PopulationStartPercent>",
+   "expect": 1
+  },
+  {
+   "file": "WalkerSim2/WalkerSim.xml",
+   "find": "<System Name=\"City Visitors\" Weight=\"8\" GroupSize=\"24\" StartPosition=\"Global\" RespawnPosition=\"Global\" SpeedScale=\"1\" PostSpawnBehavior=\"Wander\" PostSpawnWanderSpeed=\"Walk\" MapEdgeBehavior=\"Warp\" Color=\"#00E600\">",
+   "replace": "<System Name=\"City Visitors\" Weight=\"8\" GroupSize=\"12\" StartPosition=\"Global\" RespawnPosition=\"Global\" SpeedScale=\"1\" PostSpawnBehavior=\"Wander\" PostSpawnWanderSpeed=\"Walk\" MapEdgeBehavior=\"Warp\" Color=\"#00E600\">",
+   "expect": 1
+  },
+  {
+   "file": "WalkerSim2/WalkerSim.xml",
+   "find": "<System Name=\"Street Hordes\" Weight=\"4\" GroupSize=\"24\" StartPosition=\"Global\" RespawnPosition=\"Global\" SpeedScale=\"1\" PostSpawnBehavior=\"Wander\" PostSpawnWanderSpeed=\"Walk\" MapEdgeBehavior=\"Warp\" Color=\"#E60000\">",
+   "replace": "<System Name=\"Street Hordes\" Weight=\"4\" GroupSize=\"12\" StartPosition=\"Global\" RespawnPosition=\"Global\" SpeedScale=\"1\" PostSpawnBehavior=\"Wander\" PostSpawnWanderSpeed=\"Walk\" MapEdgeBehavior=\"Warp\" Color=\"#E60000\">",
+   "expect": 1
+  },
+  {
+   "file": "WalkerSim2/WalkerSim.xml",
+   "find": "<System Name=\"General Horde\" Weight=\"6\" GroupSize=\"24\" StartPosition=\"Global\" RespawnPosition=\"Global\" SpeedScale=\"1\" PostSpawnBehavior=\"Wander\" PostSpawnWanderSpeed=\"Walk\" MapEdgeBehavior=\"Warp\" Color=\"#FFADFF\">",
+   "replace": "<System Name=\"General Horde\" Weight=\"6\" GroupSize=\"12\" StartPosition=\"Global\" RespawnPosition=\"Global\" SpeedScale=\"1\" PostSpawnBehavior=\"Wander\" PostSpawnWanderSpeed=\"Walk\" MapEdgeBehavior=\"Warp\" Color=\"#FFADFF\">",
+   "expect": 1
+  },
+  {
+   "file": "WalkerSim2/WalkerSim.xml",
+   "find": "<System Name=\"POI Protectors\" Weight=\"1\" GroupSize=\"24\" StartPosition=\"Global\" RespawnPosition=\"Global\" SpeedScale=\"1\" PostSpawnBehavior=\"Wander\" PostSpawnWanderSpeed=\"Walk\" MapEdgeBehavior=\"Warp\" Color=\"#00A8FF\">",
+   "replace": "<System Name=\"POI Protectors\" Weight=\"1\" GroupSize=\"12\" StartPosition=\"Global\" RespawnPosition=\"Global\" SpeedScale=\"1\" PostSpawnBehavior=\"Wander\" PostSpawnWanderSpeed=\"Walk\" MapEdgeBehavior=\"Warp\" Color=\"#00A8FF\">",
+   "expect": 1
+  },
+  {
+   "file": "WalkerSim2/WalkerSim.xml",
+   "find": "<System Name=\"Hillbillies\" Weight=\"1\" GroupSize=\"24\" StartPosition=\"Global\" RespawnPosition=\"Global\" SpeedScale=\"1\" PostSpawnBehavior=\"Wander\" PostSpawnWanderSpeed=\"Walk\" MapEdgeBehavior=\"Warp\" Color=\"#FFFFFF\">",
+   "replace": "<System Name=\"Hillbillies\" Weight=\"1\" GroupSize=\"12\" StartPosition=\"Global\" RespawnPosition=\"Global\" SpeedScale=\"1\" PostSpawnBehavior=\"Wander\" PostSpawnWanderSpeed=\"Walk\" MapEdgeBehavior=\"Warp\" Color=\"#FFFFFF\">",
+   "expect": 1
+  },
+  {
+   "file": "WalkerSim2/WalkerSim.xml",
+   "find": "<System Name=\"City/Road Visitors\" Weight=\"1\" GroupSize=\"24\" StartPosition=\"Global\" RespawnPosition=\"Global\" SpeedScale=\"1\" PostSpawnBehavior=\"Wander\" PostSpawnWanderSpeed=\"Walk\" MapEdgeBehavior=\"Warp\" Color=\"#FFE600\">",
+   "replace": "<System Name=\"City/Road Visitors\" Weight=\"1\" GroupSize=\"12\" StartPosition=\"Global\" RespawnPosition=\"Global\" SpeedScale=\"1\" PostSpawnBehavior=\"Wander\" PostSpawnWanderSpeed=\"Walk\" MapEdgeBehavior=\"Warp\" Color=\"#FFE600\">",
+   "expect": 1
+  },
+  {
+   "file": "WalkerSim2/WalkerSim.xml",
+   "find": "<System Name=\"Loners\" Weight=\"1\" GroupSize=\"24\" StartPosition=\"Global\" RespawnPosition=\"Global\" SpeedScale=\"1\" PostSpawnBehavior=\"Wander\" PostSpawnWanderSpeed=\"Walk\" MapEdgeBehavior=\"Warp\" Color=\"#FF6B00\">",
+   "replace": "<System Name=\"Loners\" Weight=\"1\" GroupSize=\"12\" StartPosition=\"Global\" RespawnPosition=\"Global\" SpeedScale=\"1\" PostSpawnBehavior=\"Wander\" PostSpawnWanderSpeed=\"Walk\" MapEdgeBehavior=\"Warp\" Color=\"#FF6B00\">",
+   "expect": 1
+  },
+  {
+   "file": "WalkerSim2/WalkerSim.xml",
+   "find": "<System Name=\"Random Walkers\" Weight=\"1\" GroupSize=\"24\" StartPosition=\"Global\" RespawnPosition=\"Global\" SpeedScale=\"1\" PostSpawnBehavior=\"Wander\" PostSpawnWanderSpeed=\"Walk\" MapEdgeBehavior=\"Warp\" Color=\"#8778ED\">",
+   "replace": "<System Name=\"Random Walkers\" Weight=\"1\" GroupSize=\"12\" StartPosition=\"Global\" RespawnPosition=\"Global\" SpeedScale=\"1\" PostSpawnBehavior=\"Wander\" PostSpawnWanderSpeed=\"Walk\" MapEdgeBehavior=\"Warp\" Color=\"#8778ED\">",
+   "expect": 1
+  },
+  {
+   "file": "AtmosphericWeather/Config.json",
+   "find": "\"EarthquakeBlockDestruction\": 1.00",
+   "replace": "\"EarthquakeBlockDestruction\": 0.00",
+   "expect": 1
+  },
+  {
+   "file": "AtmosphericWeather/Config.json",
+   "find": "\"TornadoBlockDestruction\": 1.00",
+   "replace": "\"TornadoBlockDestruction\": 0.00",
+   "expect": 1
+  },
+  {
+   "file": "AGF-V3-SERVER-1HUDPlus-v6.6.2/Config/XUi_InGame/templates.xml",
+   "find": "<rect controller=\"${controller}\" style=\"itemStack, hover\" width=\"${cell_size}\" height=\"${cell_size}\" on_scroll=\"${on_scroll}\" allow_dropping=\"${allow_dropping}\" prefix_id=\"${prefix_id}\" show_favorites=\"${show_favorites}\" tooltip=\"{tooltip}\" enabled=\"{# !defined('userlockmode') or !userlockmode}\" visible=\"{# !defined('container_slots') or (int(${repeat_i}) &lt; int(container_slots)) }\" >",
+   "replace": "<rect controller=\"${controller}\" style=\"itemStack, hover\" width=\"${cell_size}\" height=\"${cell_size}\" on_scroll=\"${on_scroll}\" allow_dropping=\"${allow_dropping}\" prefix_id=\"${prefix_id}\" show_favorites=\"${show_favorites}\" tooltip=\"{tooltip}\" enabled=\"{# !defined('userlockmode') or !userlockmode}\" visible=\"{# ( !defined('container_slots') or (int(${repeat_i}) &lt; int(container_slots)) ) and matches_search }\" >",
+   "expect": 1
+  },
+  {
+   "file": "AGF-V3-SERVER-1HUDPlus-v6.6.2/Config/XUi_InGame/templates.xml",
+   "find": "<sprite depth=\"7\" name=\"itemIcon\" width=\"${-11+cell_size}\" height=\"${-11+cell_size}\" atlas=\"ItemIconAtlas\" sprite=\"{itemicon}\" pivot=\"center\" foregroundlayer=\"true\" color=\"{iconcolor}\"",
+   "replace": "<sprite depth=\"7\" name=\"itemIcon\" width=\"${-11+cell_size}\" height=\"${-11+cell_size}\" atlas=\"ItemIconAtlas\" sprite=\"{itemicon}\" pivot=\"center\" foregroundlayer=\"true\" color=\"{iconcolor}\" globalopacitymod=\"0\"",
+   "expect": 1
+  }
+ ]
+}

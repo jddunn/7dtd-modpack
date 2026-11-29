@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	zzzz_ThreatPriority - target choice of every humanoid zombie (they all inherit zombieTemplateMale's AITarget).
+
+	How the game picks (EAISetNearestEntityAsTarget.FindTarget, Assembly-CSharp V3.4): for each listed class
+	"Class,hearDist,seeDist" it looks for visible entities of that class within seeDist (0 = the zombie's normal
+	sight) and keeps whichever candidate is NEAREST. 0-XNPCCore listed EntityNPC at full sight distance, so a
+	hired survivor standing closer than you pulled every zombie off you; the K9 dog is an EntityAnimal, which no
+	list contained, so zombies ignored it even while it was biting them.
+
+	Now:
+	- Hired survivors (EntityNPC) and the dog / animals (EntityAnimal) are noticed only within 4 m: zombies come for
+	  you, and turn on a companion that is right next to them or in their way.
+	- Any zombie that is hurt by a survivor or the dog fights back (SetAsTargetIfHurt now includes both).
+	- Bandits and players unchanged (0-XNPCCore values). ApproachAndAttackTarget already allows EntityAnimal targets.
+-->
+<configs>
+	<set xpath="/entity_classes/entity_class[@name='zombieTemplateMale']/property[@name='AITarget']/@value">
+		SetAsTargetIfHurt class=EntityPlayer,EntityBandit,EntityEnemyAnimal,EntityNPC,EntityAnimal|
+		BlockingTargetTask|
+		SetNearestCorpseAsTarget flags=edible|
+		SetNearestEntityAsTarget class=EntityPlayer,0,0,EntityBandit,0,-10,EntityNPC,0,4,EntityAnimal,0,4|
+	</set>
+</configs>

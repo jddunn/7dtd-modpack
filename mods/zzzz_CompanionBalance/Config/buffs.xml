@@ -1,0 +1,18 @@
+<configs>
+
+	<!-- K9 Companion trained bite bleeds: 6 / 12 / 20 HP per second down to 3 / 5 / 8 (durations 6 / 8 / 10 s unchanged). -->
+	<set xpath="/buffs/buff[@name='buffK9Bleed3']/effect_group/passive_effect[@name='HealthChangeOT']/@value">3</set>
+	<set xpath="/buffs/buff[@name='buffK9Bleed4']/effect_group/passive_effect[@name='HealthChangeOT']/@value">5</set>
+	<set xpath="/buffs/buff[@name='buffK9Bleed5']/effect_group/passive_effect[@name='HealthChangeOT']/@value">8</set>
+
+	<!-- Zae's Epic Drones, Medic drone owner aura: +20 / +30 max health and +5 / +8 armour down to +10 / +15 and +2 / +4. -->
+	<set xpath="/buffs/buff[@name='drDroneMedicSupport']/effect_group/passive_effect[@name='HealthMax']/@value">10</set>
+	<set xpath="/buffs/buff[@name='drDroneMedicSupport']/effect_group/passive_effect[@name='PhysicalDamageResist']/@value">2</set>
+	<set xpath="/buffs/buff[@name='drDroneMedicSupportPlus']/effect_group/passive_effect[@name='HealthMax']/@value">15</set>
+	<set xpath="/buffs/buff[@name='drDroneMedicSupportPlus']/effect_group/passive_effect[@name='PhysicalDamageResist']/@value">4</set>
+
+	<!-- Zae's Epic Drones, Assault drone owner aura (raises the PLAYER's fire rate): +10% / +15% down to +5% / +10%. -->
+	<set xpath="/buffs/buff[@name='drDroneAssaultSupport']/effect_group/passive_effect[@name='RoundsPerMinute']/@value">0.05</set>
+	<set xpath="/buffs/buff[@name='drDroneAssaultSupportPlus']/effect_group/passive_effect[@name='RoundsPerMinute']/@value">0.1</set>
+
+</configs>

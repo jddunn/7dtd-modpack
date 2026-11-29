@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	Starter dog. Syntax copied from vanilla gameevents.xml: Delay (line 26), SpawnEntity with
+	entity_names / single_choice / spawn_type Position (bee swarm event, line 1262), AddChatMessage (line 5360).
+	The short delay lets the world finish loading around the new player before the dog is placed.
+-->
+<configs>
+	<append xpath="/gameevents">
+		<action_sequence name="starter_companion_dog">
+			<property name="action_type" value="Game" />
+			<property name="allow_while_dead" value="false" />
+
+			<action class="Delay">
+				<property name="phase" value="0" />
+				<property name="time" value="10" />
+			</action>
+
+			<action class="SpawnEntity">
+				<property name="phase" value="1" />
+				<property name="entity_names" value="k9CompanionTest" />
+				<property name="single_choice" value="true" />
+				<property name="spawn_count" value="1" />
+				<property name="safe_spawn" value="true" />
+				<property name="min_distance" value="3" />
+				<property name="max_distance" value="6" />
+				<property name="spawn_type" value="Position" />
+				<property name="is_aggressive" value="false" />
+			</action>
+
+			<action class="AddChatMessage">
+				<property name="phase" value="1" />
+				<property name="text" value="[c8a96e]A stray German Shepherd found you.[-] Hold E on the dog: Offer food, put a can of dog food in, close the window, choose Feed. Do it 3 times (10 s apart), then Adopt. Hold the collar and right-click the dog to put it on." />
+			</action>
+
+			<action class="AddChatMessage">
+				<property name="phase" value="1" />
+				<property name="text" value="[c8a96e]Keep it alive:[-] hold a bandage or first aid item and right-click the dog to heal or revive it. Its wheel has Follow, Stay, Guard and Go passive." />
+			</action>
+		</action_sequence>
+	</append>
+</configs>

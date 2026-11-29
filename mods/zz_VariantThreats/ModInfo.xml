@@ -1,0 +1,10 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<xml>
+	<Name value="zz_VariantThreats" />
+	<DisplayName value="Variant Threats (extra enemy types)" />
+	<Description value="Seven extra zombie variants built only from vanilla V3.4 classes, meshes, hand items and buffs. XML only. See README.txt." />
+	<Author value="Local content patch" />
+	<Version value="1.1.0" />
+	<Website value="" />
+</xml>
+

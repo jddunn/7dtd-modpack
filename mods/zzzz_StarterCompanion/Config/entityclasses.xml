@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	zzzz_StarterCompanion: a new character meets a stray dog (K9Companion's k9CompanionTest) right away.
+	- onSelfFirstSpawn fires once per new character (vanilla playerMale uses the same trigger for its
+	  biome hazard timers). playerFemale extends playerMale, so it inherits this effect group.
+	- The game event below spawns the dog next to the player and posts a short how-to in chat.
+	- The starting kit gets what is needed to adopt and patch up the dog: 3 cans of dog food
+	  (canned food is one of the foods the dog accepts; 3 feedings = adoption), the K9 collar and
+	  2 cloth bandages. The vanilla kit is kept as it is (no other staged mod changes it; the
+	  0-XNPCCore override of this property is commented out in its file).
+-->
+<configs>
+	<append xpath="/entity_classes/entity_class[@name='playerMale']">
+		<effect_group name="Starter Companion">
+			<triggered_effect trigger="onSelfFirstSpawn" action="CallGameEvent" event="starter_companion_dog"/>
+		</effect_group>
+	</append>
+
+	<set xpath="/entity_classes/entity_class[@name='playerMale']/property[@class='ItemsOnEnterGame']/property[@name='GameModeSurvival']/@value">drinkJarBoiledWater=2,foodCanChili,medicalFirstAidBandage,meleeToolTorch,noteDuke01,foodCanDogfood=3,k9Collar,medicalBandage=2</set>
+	<set xpath="/entity_classes/entity_class[@name='playerMale']/property[@class='ItemsOnEnterGame']/property[@name='GameModeSurvivalSP']/@value">drinkJarBoiledWater,foodCanChili,medicalFirstAidBandage,meleeToolTorch,foodCanDogfood=3,k9Collar,medicalBandage=2</set>
+	<set xpath="/entity_classes/entity_class[@name='playerMale']/property[@class='ItemsOnEnterGame']/property[@name='GameModeSurvivalMP']/@value">drinkJarBoiledWater,foodCanChili,medicalFirstAidBandage,meleeToolTorch,foodCanDogfood=3,k9Collar,medicalBandage=2</set>
+</configs>

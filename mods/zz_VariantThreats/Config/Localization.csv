@@ -1,0 +1,8 @@
+Key,File,Type,UsedInMainMenu,NoTranslate,KeepLoaded,english,Context / Alternate Text,german,spanish,french,italian,japanese,koreana,polish,brazilian,russian,turkish,schinese,tchinese
+zombieVTRunner,entityclasses,Entity,,,,Night Runner,,Night Runner,Night Runner,Night Runner,Night Runner,Night Runner,Night Runner,Night Runner,Night Runner,Night Runner,Night Runner,Night Runner,Night Runner
+zombieVTBrute,entityclasses,Entity,,,,Bruiser,,Bruiser,Bruiser,Bruiser,Bruiser,Bruiser,Bruiser,Bruiser,Bruiser,Bruiser,Bruiser,Bruiser,Bruiser
+zombieVTPlague,entityclasses,Entity,,,,Plague Carrier,,Plague Carrier,Plague Carrier,Plague Carrier,Plague Carrier,Plague Carrier,Plague Carrier,Plague Carrier,Plague Carrier,Plague Carrier,Plague Carrier,Plague Carrier,Plague Carrier
+zombieVTFrostbitten,entityclasses,Entity,,,,Frostbitten,,Frostbitten,Frostbitten,Frostbitten,Frostbitten,Frostbitten,Frostbitten,Frostbitten,Frostbitten,Frostbitten,Frostbitten,Frostbitten,Frostbitten
+zombieVTScorched,entityclasses,Entity,,,,Scorched,,Scorched,Scorched,Scorched,Scorched,Scorched,Scorched,Scorched,Scorched,Scorched,Scorched,Scorched,Scorched
+zombieVTIrradiated,entityclasses,Entity,,,,Leaking Hazmat,,Leaking Hazmat,Leaking Hazmat,Leaking Hazmat,Leaking Hazmat,Leaking Hazmat,Leaking Hazmat,Leaking Hazmat,Leaking Hazmat,Leaking Hazmat,Leaking Hazmat,Leaking Hazmat,Leaking Hazmat
+zombieVTArmored,entityclasses,Entity,,,,Armored Soldier,,Armored Soldier,Armored Soldier,Armored Soldier,Armored Soldier,Armored Soldier,Armored Soldier,Armored Soldier,Armored Soldier,Armored Soldier,Armored Soldier,Armored Soldier,Armored Soldier

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	zzzz_RareHumans - biome spawn lines added by 0-XNPCCore (matched by their id in every biome).
+	- Bandit lines: daytime only (no armed humans in the dark, none during a blood moon), point at the
+	  rhBanditAmbush groups, and each biome area rolls them once every 3 in-game days.
+	- Survivor lines: daytime only, once every 3 days per area (plus the lower weights in entitygroups.xml).
+	- The NPC mod's extra wildlife lines (arctic foxes and its "Jeerkoa" creature) are removed: not vanilla.
+	No lines are added, so the 32-lines-per-biome limit is not touched.
+-->
+<configs>
+	<set xpath="/spawning/biome/spawn[@id='dnSdcsBandit01']/@entitygroup">rhBanditAmbushT1</set>
+	<set xpath="/spawning/biome/spawn[@id='dnSdcsBandit02']/@entitygroup">rhBanditAmbushT2</set>
+	<set xpath="/spawning/biome/spawn[@id='dnSdcsBandit03']/@entitygroup">rhBanditAmbushT3</set>
+	<set xpath="/spawning/biome/spawn[starts-with(@id,'dnSdcsBandit')]/@respawndelay">3</set>
+	<remove xpath="/spawning/biome/spawn[starts-with(@id,'nnSdcsBandit')]"/>
+
+	<set xpath="/spawning/biome/spawn[starts-with(@id,'dnSdcs0')]/@respawndelay">3</set>
+	<remove xpath="/spawning/biome/spawn[starts-with(@id,'nnSdcs0')]"/>
+
+	<remove xpath="/spawning/biome/spawn[@entitygroup='npcAnimalsAny']"/>
+</configs>

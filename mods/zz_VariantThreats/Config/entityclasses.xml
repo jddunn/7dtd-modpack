@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	zz_VariantThreats 1.1.0 - extra enemy variants for 7 Days to Die V3.4 (b10).
+
+	Every class below extends a vanilla zombie class and only sets properties that vanilla
+	entityclasses.xml itself uses. Meshes, sounds, AI, physics bodies and dismemberment are inherited,
+	so no asset can be missing. Health and XP are literal numbers (no ^replace tokens).
+
+	Effect groups: the effect groups of the whole extends chain apply to the child, parent first, so the
+	HealthMax base_set here wins over the parent's (vanilla relies on the same order: zombieBoe's
+	"Base Effects" 200 HP overrides the template's 125). The template's random health (-15%..+15%) still applies.
+
+	On-hit effects: entity-level onSelfAttackedOther + target="other" is what vanilla zombieTemplateMale
+	itself uses (entityclasses.xml line 731). The engine's EntityAlive.FireEvent passes events to
+	EntityClass.Effects and ItemActionAttack.Hit fires onSelfAttackedOther (checked in Assembly-CSharp).
+	Every AddBuff goes through EntityBuffs.HasImmunity (BuffResistance), so armor and the player's vanilla
+	critical-hit resistance apply to these effects exactly as they do to vanilla zombie hits.
+	RandomRoll syntax copied from vanilla buffs.xml line 651.
+
+	Tags are restated on every class because the vanilla file notes that Tags do not inherit.
+-->
+<configs>
+	<append xpath="/entity_classes">
+
+		<!-- 1. NIGHT RUNNER: small, fast, fragile. Night spawns and hordes. -->
+		<entity_class name="zombieVTRunner" extends="zombieSkateboarder">
+			<property name="UserSpawnType" value="Menu"/>
+			<property name="Tags" value="entity,zombie,walker,allbiome"/>
+			<property name="SizeScale" value="0.85"/>
+			<property name="MoveSpeedAggro" value="0.6, 1.4"/> <!-- day value = vanilla feral day speed; vanilla normal 0.2,1.25 / feral 0.6,1.45 -->
+			<property name="JumpMaxDistance" value="4.6, 5"/> <!-- vanilla feral value -->
+			<property name="HandItem" value="meleeHandZombieShort"/> <!-- 8 damage, short reach -->
+			<property name="ExperienceGain" value="500"/>
+			<property name="LootDropProb" value=".04"/>
+			<effect_group name="VT Runner">
+				<passive_effect name="HealthMax" operation="base_set" value="100"/> <!-- zombieSkateboarder: 200 -->
+			</effect_group>
+		</entity_class>
+
+		<!-- 2. BRUISER: big, slow, heavy hits. Only in desert / wasteland and at higher gamestages
+		     (never in forest or burnt forest groups), so it cannot meet a day-one player there. -->
+		<entity_class name="zombieVTBrute" extends="zombieBiker">
+			<property name="UserSpawnType" value="Menu"/>
+			<property name="Tags" value="entity,zombie,walker,allbiome,strong"/>
+			<property name="SizeScale" value="1.2"/> <!-- vanilla maximum for zombies (zombieChuck) -->
+			<property name="MoveSpeedAggro" value="0.15, 0.9"/>
+			<property name="AttackTimeoutDay" value="2.1"/> <!-- template 1.5 -->
+			<property name="AttackTimeoutNight" value="1.7"/> <!-- template 1.1 -->
+			<property name="HandItem" value="meleeHandZombieStrongFeral"/> <!-- 40 damage (vanilla feral biker/lumberjack hand) -->
+			<property name="ExperienceGain" value="1000"/>
+			<property name="LootDropProb" value=".08"/>
+			<property name="LootDropEntityClass" value="EntityLootContainerStrong"/>
+			<effect_group name="VT Brute">
+				<passive_effect name="HealthMax" operation="base_set" value="900"/> <!-- zombieBiker: 600 -->
+				<!-- Extra roll for the vanilla critical-hit stun trigger (the same buff the vanilla zombie hands use).
+				     It is resisted by the player's vanilla crit resistance and by armor, so no stun-lock. -->
+				<triggered_effect trigger="onSelfAttackedOther" action="AddBuff" target="other" buff="buffInjuryStunned01CHTrigger">
+					<requirement name="RandomRoll" seed_type="Random" min_max="0,100" operation="LTE" value="20"/>
+				</triggered_effect>
+			</effect_group>
+		</entity_class>
+
+		<!-- 3. PLAGUE CARRIER: weak fighter whose hits can pass on infection (resisted like vanilla vomit). -->
+		<entity_class name="zombieVTPlague" extends="zombieNurse">
+			<property name="UserSpawnType" value="Menu"/>
+			<property name="Tags" value="entity,zombie,walker,allbiome"/>
+			<property name="SizeScale" value="1.05"/>
+			<property name="ExperienceGain" value="550"/>
+			<property name="LootDropProb" value=".08"/>
+			<effect_group name="VT Plague Carrier">
+				<passive_effect name="HealthMax" operation="base_set" value="200"/> <!-- zombieNurse: 125 -->
+				<!-- 20% roll = vanilla vulture vomit (cop vomit is 30%); then the player's vanilla buffInfectionCatch
+				     resistance (base 1 in playerMale, lowered only by repeated hits, raised by armor) applies. -->
+				<triggered_effect trigger="onSelfAttackedOther" action="AddBuff" target="other" buff="buffInfectionCatch">
+					<requirement name="RandomRoll" seed_type="Random" min_max="0,100" operation="LTE" value="20"/>
+				</triggered_effect>
+			</effect_group>
+		</entity_class>
+
+		<!-- 4. FROSTBITTEN: snow biome specialist. Hits can numb the target (vanilla 6 second slow). -->
+		<entity_class name="zombieVTFrostbitten" extends="zombieLumberjack">
+			<property name="UserSpawnType" value="Menu"/>
+			<property name="Tags" value="entity,zombie,walker,snow,strong"/>
+			<property name="SizeScale" value="1.1"/>
+			<property name="ExperienceGain" value="775"/>
+			<property name="LootDropProb" value=".06"/>
+			<effect_group name="VT Frostbitten">
+				<passive_effect name="HealthMax" operation="base_set" value="600"/> <!-- zombieLumberjack: 450 -->
+				<triggered_effect trigger="onSelfAttackedOther" action="AddBuff" target="other" buff="buffInjurySlow">
+					<requirement name="RandomRoll" seed_type="Random" min_max="0,100" operation="LTE" value="20"/>
+				</triggered_effect>
+			</effect_group>
+		</entity_class>
+
+		<!-- 5. SCORCHED: burnt forest and desert specialist. Hits can set the target on fire. -->
+		<entity_class name="zombieVTScorched" extends="zombieBurnt">
+			<property name="UserSpawnType" value="Menu"/>
+			<property name="Tags" value="entity,zombie,walker,burnt"/>
+			<property name="SizeScale" value="1.06"/>
+			<property name="ExperienceGain" value="575"/>
+			<property name="LootDropProb" value=".06"/>
+			<effect_group name="VT Scorched">
+				<passive_effect name="HealthMax" operation="base_set" value="220"/> <!-- zombieBurnt: 125 -->
+				<!-- 25% = the vanilla feral burnt zombie's BuffProcChance for the same buff (items.xml meleeHandZombieBurningFeral) -->
+				<triggered_effect trigger="onSelfAttackedOther" action="AddBuff" target="other" buff="buffBurningZombie">
+					<requirement name="RandomRoll" seed_type="Random" min_max="0,100" operation="LTE" value="25"/>
+				</triggered_effect>
+			</effect_group>
+		</entity_class>
+
+		<!-- 6. LEAKING HAZMAT: wasteland specialist. Regenerates like a radiated zombie once hurt. -->
+		<entity_class name="zombieVTIrradiated" extends="zombieMaleHazmat">
+			<property name="UserSpawnType" value="Menu"/>
+			<property name="Tags" value="entity,zombie,walker,allbiome"/>
+			<property name="SizeScale" value="1.12"/>
+			<property name="ExperienceGain" value="600"/>
+			<property name="LootDropProb" value=".06"/>
+			<effect_group name="VT Leaking Hazmat">
+				<passive_effect name="HealthMax" operation="base_set" value="320"/> <!-- zombieMaleHazmat: 200 -->
+				<!-- same two lines the vanilla Radiated tiers use (zombieMaleHazmatRadiated 4.5, zombieBikerRadiated 9) -->
+				<triggered_effect trigger="onOtherDamagedSelf" action="ModifyCVar" target="self" cvar="RadiatedRegenAmount" operation="set" value="3"/>
+				<triggered_effect trigger="onOtherDamagedSelf" action="AddBuff" target="self" buff="buffRadiatedRegen"/>
+			</effect_group>
+		</entity_class>
+
+		<!-- 7. ARMORED SOLDIER: heavier armor than the vanilla soldier (60 instead of 50), same everywhere on the body. -->
+		<entity_class name="zombieVTArmored" extends="zombieSoldier">
+			<property name="UserSpawnType" value="Menu"/>
+			<property name="Tags" value="entity,zombie,walker,allbiome,zombieSoldier"/>
+			<property name="SizeScale" value="1.08"/>
+			<property name="ExperienceGain" value="700"/>
+			<property name="LootDropProb" value=".06"/>
+			<effect_group name="VT Armored Soldier">
+				<passive_effect name="HealthMax" operation="base_set" value="300"/> <!-- zombieSoldier: 250 -->
+				<passive_effect name="PhysicalDamageResist" operation="base_set" value="60"/> <!-- zombieSoldier: 50 (same syntax) -->
+			</effect_group>
+		</entity_class>
+
+	</append>
+</configs>

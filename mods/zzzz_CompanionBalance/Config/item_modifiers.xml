@@ -1,0 +1,20 @@
+<configs>
+
+	<!-- Zae's Epic Drones specialist cores: +25% damage, +5 m range, +25% fire rate down to +15%, +2 m, +15%. -->
+	<set xpath="/item_modifiers/item_modifier[@name='drModMedicCore']/effect_group/passive_effect[@name='EntityDamage']/@value">0.15</set>
+	<set xpath="/item_modifiers/item_modifier[@name='drModMedicCore']/effect_group/passive_effect[@name='MaxRange']/@value">2</set>
+	<set xpath="/item_modifiers/item_modifier[@name='drModMedicCore']/effect_group/passive_effect[@name='RoundsPerMinute']/@value">0.15</set>
+
+	<set xpath="/item_modifiers/item_modifier[@name='drModShadowCore']/effect_group/passive_effect[@name='EntityDamage']/@value">0.15</set>
+	<set xpath="/item_modifiers/item_modifier[@name='drModShadowCore']/effect_group/passive_effect[@name='MaxRange']/@value">2</set>
+	<set xpath="/item_modifiers/item_modifier[@name='drModShadowCore']/effect_group/passive_effect[@name='RoundsPerMinute']/@value">0.15</set>
+
+	<set xpath="/item_modifiers/item_modifier[@name='drModBuilderCore']/effect_group/passive_effect[@name='EntityDamage']/@value">0.15</set>
+	<set xpath="/item_modifiers/item_modifier[@name='drModBuilderCore']/effect_group/passive_effect[@name='MaxRange']/@value">2</set>
+	<set xpath="/item_modifiers/item_modifier[@name='drModBuilderCore']/effect_group/passive_effect[@name='RoundsPerMinute']/@value">0.15</set>
+
+	<set xpath="/item_modifiers/item_modifier[@name='drModAssaultCore']/effect_group/passive_effect[@name='EntityDamage']/@value">0.15</set>
+	<set xpath="/item_modifiers/item_modifier[@name='drModAssaultCore']/effect_group/passive_effect[@name='MaxRange']/@value">2</set>
+	<set xpath="/item_modifiers/item_modifier[@name='drModAssaultCore']/effect_group/passive_effect[@name='RoundsPerMinute']/@value">0.15</set>
+
+</configs>

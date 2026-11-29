@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	zzzz_RareHumans - entity groups.
+
+	Why new bandit groups: WalkerSim2 switches off the game's ENEMY biome spawns (it runs the roaming
+	zombies itself), and the game marks a spawn line as an enemy line when the FIRST entry of its group
+	is an enemy (EntityGroups.IsEnemyGroup checks entry 0). 0-XNPCCore's bandit groups start with a bandit,
+	so with WalkerSim2 no bandit would ever spawn in the open world. These groups start with a rabbit at a
+	near-zero weight, so the line counts as non-enemy and still spawns, while almost every real result is
+	a bandit. Rates per roll (one roll per biome area every 3 in-game days, daytime only, see spawning.xml):
+	  tier 1 (one melee bandit)               0.4 %
+	  tier 2 (gunman plus 1-2 mates)          0.4 %
+	  tier 3 (gunman plus 1-2 mates)          0.6 %
+	Survivors (hireable) get a large "none" weight: 1.5 % per roll down to 0.25 %.
+-->
+<configs>
+	<append xpath="/entitygroups">
+		<entitygroup name="rhBanditAmbushT1">
+			<e n="animalRabbit" p="0.01"/>
+			<e n="npcSdcsBanditMelee" p="1"/>
+			<e n="none" p="249"/>
+		</entitygroup>
+		<entitygroup name="rhBanditAmbushT2">
+			<e n="animalRabbit" p="0.01"/>
+			<e n="npcSdcsBanditMaleT2" p="0.5"/>
+			<e n="npcSdcsBanditFemaleT2" p="0.5"/>
+			<e n="none" p="249"/>
+		</entitygroup>
+		<entitygroup name="rhBanditAmbushT3">
+			<e n="animalRabbit" p="0.01"/>
+			<e n="npcSdcsBanditMaleT3" p="0.75"/>
+			<e n="npcSdcsBanditFemaleT3" p="0.75"/>
+			<e n="none" p="248.5"/>
+		</entitygroup>
+	</append>
+
+	<append xpath="/entitygroups/entitygroup[@name='npcSdcsSurvivorGroupT1']"><e n="none" p="1000"/></append>
+	<append xpath="/entitygroups/entitygroup[@name='npcSdcsSurvivorGroupT2']"><e n="none" p="1000"/></append>
+	<append xpath="/entitygroups/entitygroup[@name='npcSdcsSurvivorGroupT3']"><e n="none" p="1000"/></append>
+</configs>

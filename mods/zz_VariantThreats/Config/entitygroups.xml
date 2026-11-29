@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	zz_VariantThreats 1.1.0 - adds the variants to vanilla V3.4 entity groups.
+	Vanilla format: <entitygroup name="..."><e n="class" p="weight"/></entitygroup> (p defaults to 1).
+	All patches are plain appends of <e> lines, so they do not depend on the order of other mods
+	(0-XNPCCore appends its own <e> lines to several of the same groups).
+	Weights are sized so the variants together are about one spawn in ten or rarer in every group
+	(checked against vanilla + 0-XNPCCore with the .NET XPath engine).
+	The Bruiser (40 damage hits) is kept out of every forest, burnt forest and generic downtown group,
+	so a day-one player in the starting areas never meets it; it appears in desert and wasteland,
+	in POI sleepers from gamestage 58 and in blood moon hordes from gamestage 40.
+-->
+<configs>
+
+	<!-- ===== Biome spawns (spawning.xml; WalkerSim2 draws from the same groups) ===== -->
+
+	<!-- Day, all biomes outside downtown. Starter-safe: weak variants only. -->
+	<append xpath="/entitygroups/entitygroup[@name='ZombiesAll']">
+		<e n="zombieVTPlague" p="0.9"/>
+		<e n="zombieVTArmored" p="0.3"/>
+	</append>
+
+	<!-- Night, forest / burnt / desert / snow outside downtown. -->
+	<append xpath="/entitygroups/entitygroup[@name='ZombiesNight']">
+		<e n="zombieVTRunner" p="1.5"/>
+		<e n="zombieVTPlague" p="0.5"/>
+	</append>
+
+	<!-- Forest downtown, day and night (starting biome: no Bruiser). -->
+	<append xpath="/entitygroups/entitygroup[@name='ZombiesForestDowntown']">
+		<e n="zombieVTPlague" p="0.6"/>
+		<e n="zombieVTArmored" p="0.6"/>
+		<e n="zombieVTRunner" p="0.4"/>
+	</append>
+	<append xpath="/entitygroups/entitygroup[@name='ZombiesForestDowntownNight']">
+		<e n="zombieVTRunner" p="1.0"/>
+		<e n="zombieVTPlague" p="0.5"/>
+		<e n="zombieVTArmored" p="0.5"/>
+	</append>
+
+	<!-- Downtown of burnt forest, desert and snow (burnt forest is reachable early: no Bruiser). -->
+	<append xpath="/entitygroups/entitygroup[@name='ZombiesDowntown']">
+		<e n="zombieVTRunner" p="1.0"/>
+		<e n="zombieVTArmored" p="0.7"/>
+		<e n="zombieVTPlague" p="0.6"/>
+	</append>
+
+	<!-- Burnt forest. -->
+	<append xpath="/entitygroups/entitygroup[@name='ZombiesBurntForest']">
+		<e n="zombieVTScorched" p="0.13"/>
+	</append>
+	<append xpath="/entitygroups/entitygroup[@name='ZombiesBurntForestNight']">
+		<e n="zombieVTScorched" p="0.15"/>
+	</append>
+
+	<!-- Desert (vanilla desert night already has feral bikers with the same 40 damage hand). -->
+	<append xpath="/entitygroups/entitygroup[@name='ZombiesDesert']">
+		<e n="zombieVTScorched" p="0.1"/>
+		<e n="zombieVTBrute" p="0.07"/>
+	</append>
+	<append xpath="/entitygroups/entitygroup[@name='ZombiesDesertNight']">
+		<e n="zombieVTScorched" p="0.1"/>
+		<e n="zombieVTBrute" p="0.08"/>
+	</append>
+
+	<!-- Snow. -->
+	<append xpath="/entitygroups/entitygroup[@name='ZombiesSnow']">
+		<e n="zombieVTFrostbitten" p="0.17"/>
+	</append>
+	<append xpath="/entitygroups/entitygroup[@name='ZombiesSnowNight']">
+		<e n="zombieVTFrostbitten" p="0.22"/>
+	</append>
+
+	<!-- Wasteland. -->
+	<append xpath="/entitygroups/entitygroup[@name='ZombiesWasteland']">
+		<e n="zombieVTIrradiated" p="0.18"/>
+		<e n="zombieVTBrute" p="0.05"/>
+	</append>
+	<append xpath="/entitygroups/entitygroup[@name='ZombiesAllWasteland']">
+		<e n="zombieVTIrradiated" p="0.8"/>
+		<e n="zombieVTPlague" p="0.4"/>
+		<e n="zombieVTArmored" p="0.3"/>
+	</append>
+	<append xpath="/entitygroups/entitygroup[@name='ZombiesWastelandNight']">
+		<e n="zombieVTIrradiated" p="1.5"/>
+		<e n="zombieVTRunner" p="1.0"/>
+		<e n="zombieVTBrute" p="0.6"/>
+	</append>
+	<append xpath="/entitygroups/entitygroup[@name='ZombiesWastelandDowntown']">
+		<e n="zombieVTIrradiated" p="2.0"/>
+		<e n="zombieVTRunner" p="1.2"/>
+		<e n="zombieVTArmored" p="1.0"/>
+		<e n="zombieVTBrute" p="0.8"/>
+		<e n="zombieVTPlague" p="0.5"/>
+	</append>
+
+	<!-- ===== Gamestage groups (gamestages.xml) =====
+	     Group names end in the gamestage number, so number(substring-after(...)) gates by gamestage.
+	     Bands do not overlap. Weights follow the vanilla group totals so the share stays near 10% or less.
+	     Groups above gamestage 500 are left alone (late-game radiated / charged / infernal mix). -->
+
+	<!-- POI sleepers (SleeperGSList). -->
+	<append xpath="/entitygroups/entitygroup[starts-with(@name,'sleeperHordeStageGS') and number(substring-after(@name,'sleeperHordeStageGS')) &lt;= 17]">
+		<e n="zombieVTPlague" p="0.35"/>
+	</append>
+	<append xpath="/entitygroups/entitygroup[starts-with(@name,'sleeperHordeStageGS') and number(substring-after(@name,'sleeperHordeStageGS')) &gt;= 18 and number(substring-after(@name,'sleeperHordeStageGS')) &lt;= 35]">
+		<e n="zombieVTPlague" p="0.35"/>
+		<e n="zombieVTRunner" p="0.25"/>
+	</append>
+	<append xpath="/entitygroups/entitygroup[starts-with(@name,'sleeperHordeStageGS') and number(substring-after(@name,'sleeperHordeStageGS')) &gt;= 36 and number(substring-after(@name,'sleeperHordeStageGS')) &lt;= 57]">
+		<e n="zombieVTPlague" p="0.35"/>
+		<e n="zombieVTRunner" p="0.25"/>
+		<e n="zombieVTArmored" p="0.25"/>
+	</append>
+	<!-- vanilla sleeper groups 58..170 are small (5.6 to 10.6), so smaller weights here -->
+	<append xpath="/entitygroups/entitygroup[starts-with(@name,'sleeperHordeStageGS') and number(substring-after(@name,'sleeperHordeStageGS')) &gt;= 58 and number(substring-after(@name,'sleeperHordeStageGS')) &lt;= 170]">
+		<e n="zombieVTPlague" p="0.2"/>
+		<e n="zombieVTRunner" p="0.15"/>
+		<e n="zombieVTArmored" p="0.15"/>
+		<e n="zombieVTBrute" p="0.15"/>
+	</append>
+	<append xpath="/entitygroups/entitygroup[starts-with(@name,'sleeperHordeStageGS') and number(substring-after(@name,'sleeperHordeStageGS')) &gt;= 171 and number(substring-after(@name,'sleeperHordeStageGS')) &lt;= 500]">
+		<e n="zombieVTPlague" p="0.35"/>
+		<e n="zombieVTRunner" p="0.25"/>
+		<e n="zombieVTArmored" p="0.25"/>
+		<e n="zombieVTBrute" p="0.2"/>
+	</append>
+
+	<!-- Blood moon hordes (BloodMoonHorde). Gamestage 1 to 6 untouched. -->
+	<append xpath="/entitygroups/entitygroup[starts-with(@name,'feralHordeStageGS') and number(substring-after(@name,'feralHordeStageGS')) &gt;= 7 and number(substring-after(@name,'feralHordeStageGS')) &lt;= 26]">
+		<e n="zombieVTRunner" p="0.6"/>
+	</append>
+	<append xpath="/entitygroups/entitygroup[starts-with(@name,'feralHordeStageGS') and number(substring-after(@name,'feralHordeStageGS')) &gt;= 27 and number(substring-after(@name,'feralHordeStageGS')) &lt;= 39]">
+		<e n="zombieVTRunner" p="0.6"/>
+		<e n="zombieVTArmored" p="0.3"/>
+	</append>
+	<append xpath="/entitygroups/entitygroup[starts-with(@name,'feralHordeStageGS') and number(substring-after(@name,'feralHordeStageGS')) &gt;= 40 and number(substring-after(@name,'feralHordeStageGS')) &lt;= 500]">
+		<e n="zombieVTRunner" p="0.4"/>
+		<e n="zombieVTArmored" p="0.2"/>
+		<e n="zombieVTBrute" p="0.2"/>
+	</append>
+
+	<!-- Wandering hordes. Vanilla group totals shrink at the top stages, so the weights shrink too. -->
+	<append xpath="/entitygroups/entitygroup[starts-with(@name,'wanderingHordeStageGS') and number(substring-after(@name,'wanderingHordeStageGS')) &lt;= 46]">
+		<e n="zombieVTPlague" p="0.45"/>
+	</append>
+	<append xpath="/entitygroups/entitygroup[starts-with(@name,'wanderingHordeStageGS') and number(substring-after(@name,'wanderingHordeStageGS')) &gt;= 8 and number(substring-after(@name,'wanderingHordeStageGS')) &lt;= 46]">
+		<e n="zombieVTRunner" p="0.55"/>
+	</append>
+	<append xpath="/entitygroups/entitygroup[starts-with(@name,'wanderingHordeStageGS') and number(substring-after(@name,'wanderingHordeStageGS')) &gt;= 52]">
+		<e n="zombieVTPlague" p="0.15"/>
+		<e n="zombieVTRunner" p="0.15"/>
+	</append>
+
+	<append xpath="/entitygroups/entitygroup[starts-with(@name,'FwanderingHordeStageGS') and number(substring-after(@name,'FwanderingHordeStageGS')) &lt;= 27]">
+		<e n="zombieVTPlague" p="0.5"/>
+	</append>
+	<append xpath="/entitygroups/entitygroup[starts-with(@name,'FwanderingHordeStageGS') and number(substring-after(@name,'FwanderingHordeStageGS')) &gt;= 7 and number(substring-after(@name,'FwanderingHordeStageGS')) &lt;= 27]">
+		<e n="zombieVTRunner" p="0.6"/>
+	</append>
+	<append xpath="/entitygroups/entitygroup[starts-with(@name,'FwanderingHordeStageGS') and number(substring-after(@name,'FwanderingHordeStageGS')) &gt;= 31]">
+		<e n="zombieVTPlague" p="0.3"/>
+		<e n="zombieVTRunner" p="0.3"/>
+	</append>
+
+</configs>

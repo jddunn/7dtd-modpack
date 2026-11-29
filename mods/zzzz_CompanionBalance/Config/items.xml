@@ -1,0 +1,37 @@
+<configs>
+
+	<!-- Zae's Epic Drones. Hull back to the vanilla robotic drone's 300 to 600 by quality (the mod set a flat 1500).
+	     Guns: lower damage, slower fire and shorter reach, so a drone covers the player instead of clearing rooms. -->
+
+	<!-- Medic drone (shotgun): damage 4.8-12 to 4-8, 36-60 rpm to 30-45, range 15 to 10 -->
+	<set xpath="/items/item[@name='drPersonalMedicDrone']/effect_group[@name='Specialist chassis']/passive_effect[@name='DegradationMax']/@value">300,600</set>
+	<setattribute xpath="/items/item[@name='drPersonalMedicDrone']/effect_group[@name='Specialist chassis']/passive_effect[@name='DegradationMax']" name="tier">1,6</setattribute>
+	<set xpath="/items/item[@name='drPersonalMedicDrone']/effect_group[@name='Specialist chassis']/passive_effect[@name='EntityDamage']/@value">4,8</set>
+	<set xpath="/items/item[@name='drPersonalMedicDrone']/effect_group[@name='Specialist chassis']/passive_effect[@name='RoundsPerMinute']/@value">30,45</set>
+	<set xpath="/items/item[@name='drPersonalMedicDrone']/effect_group[@name='Specialist chassis']/passive_effect[@name='MaxRange']/@value">10</set>
+
+	<!-- Shadow drone (9mm): damage 12-30 to 8-18, 55-92 rpm to 40-60, range 22 to 14 -->
+	<set xpath="/items/item[@name='drPersonalGunnerDrone']/effect_group[@name='Specialist chassis']/passive_effect[@name='DegradationMax']/@value">300,600</set>
+	<setattribute xpath="/items/item[@name='drPersonalGunnerDrone']/effect_group[@name='Specialist chassis']/passive_effect[@name='DegradationMax']" name="tier">1,6</setattribute>
+	<set xpath="/items/item[@name='drPersonalGunnerDrone']/effect_group[@name='Specialist chassis']/passive_effect[@name='EntityDamage']/@value">8,18</set>
+	<set xpath="/items/item[@name='drPersonalGunnerDrone']/effect_group[@name='Specialist chassis']/passive_effect[@name='RoundsPerMinute']/@value">40,60</set>
+	<set xpath="/items/item[@name='drPersonalGunnerDrone']/effect_group[@name='Specialist chassis']/passive_effect[@name='MaxRange']/@value">14</set>
+
+	<!-- Builder drone (.44): damage 8-20 to 6-12, 45-75 rpm to 35-50, range 20 to 12 -->
+	<set xpath="/items/item[@name='drPersonalBuilderDrone']/effect_group[@name='Specialist chassis']/passive_effect[@name='DegradationMax']/@value">300,600</set>
+	<setattribute xpath="/items/item[@name='drPersonalBuilderDrone']/effect_group[@name='Specialist chassis']/passive_effect[@name='DegradationMax']" name="tier">1,6</setattribute>
+	<set xpath="/items/item[@name='drPersonalBuilderDrone']/effect_group[@name='Specialist chassis']/passive_effect[@name='EntityDamage']/@value">6,12</set>
+	<set xpath="/items/item[@name='drPersonalBuilderDrone']/effect_group[@name='Specialist chassis']/passive_effect[@name='RoundsPerMinute']/@value">35,50</set>
+	<set xpath="/items/item[@name='drPersonalBuilderDrone']/effect_group[@name='Specialist chassis']/passive_effect[@name='MaxRange']/@value">12</set>
+
+	<!-- Assault drone (7.62): damage 16.8-42 to 8-18, 103-171 rpm to 50-80, range 26 to 16 -->
+	<set xpath="/items/item[@name='drPersonalAssaultDrone']/effect_group[@name='Specialist chassis']/passive_effect[@name='DegradationMax']/@value">300,600</set>
+	<setattribute xpath="/items/item[@name='drPersonalAssaultDrone']/effect_group[@name='Specialist chassis']/passive_effect[@name='DegradationMax']" name="tier">1,6</setattribute>
+	<set xpath="/items/item[@name='drPersonalAssaultDrone']/effect_group[@name='Specialist chassis']/passive_effect[@name='EntityDamage']/@value">8,18</set>
+	<set xpath="/items/item[@name='drPersonalAssaultDrone']/effect_group[@name='Specialist chassis']/passive_effect[@name='RoundsPerMinute']/@value">50,80</set>
+	<set xpath="/items/item[@name='drPersonalAssaultDrone']/effect_group[@name='Specialist chassis']/passive_effect[@name='MaxRange']/@value">16</set>
+
+	<!-- K9 Companion: bite 18 to 10 damage per 0.8 s, so the dog helps but cannot solo zombies. Patched here because K9's own files are hash-checked. -->
+	<set xpath="/items/item[@name='meleeHandK9Test']/property[@class='Action0']/property[@name='DamageEntity']/@value">10</set>
+
+</configs>

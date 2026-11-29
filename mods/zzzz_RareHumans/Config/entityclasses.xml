@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- zzzz_RareHumans: every bandit pays off. Tier 1 bag Regular -> Strong (tier 2 already drops Strong, tier 3 the Boss bag). -->
+<configs>
+	<set xpath="/entity_classes/entity_class[@name='npcSdcsBanditMelee']/property[@name='LootDropEntityClass']/@value">EntityLootContainerStrong</set>
+</configs>
