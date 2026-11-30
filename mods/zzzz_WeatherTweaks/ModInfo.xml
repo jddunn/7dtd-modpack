@@ -2,8 +2,8 @@
 <xml>
 	<Name value="zzzz_WeatherTweaks" />
 	<DisplayName value="Weather Tweaks (calmer Atmospheric Weather)" />
-	<Description value="Turns off Atmospheric Weather's wasteland horde fog (an uncapped zombie spawner), the dizzy sway and the footstep bursts of the wasteland storm; restores vanilla storm danger with a countdown, caps the heat at believable values and shows heat stroke and frostbite. Requires AtmosphericWeather." />
+	<Description value="Turns off Atmospheric Weather's wasteland horde fog (an uncapped zombie spawner), the dizzy sway and the phantom footsteps of the wasteland storm; restores vanilla storm danger with a countdown, caps the heat at believable values and shows heat stroke and frostbite. Requires AtmosphericWeather." />
 	<Author value="7DTD mod pack" />
-	<Version value="1.1.0" />
+	<Version value="1.2.0" />
 	<Website value="" />
 </xml>

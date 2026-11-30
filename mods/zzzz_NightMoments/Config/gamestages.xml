@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	zzzz_NightMoments 1.0.0 - gamestage spawners for the moments.
+
+	A game-event SpawnEntity with entity_group picks, for each zombie, one entity from the first spawn group of the stage
+	that matches the player's party gamestage (ActionBaseSpawn.OnPerformAction: GameStageDefinition.GetStage(PartyGameStage)
+	.GetSpawnGroup(0), then EntityGroups.GetRandomFromGroup). GetStage returns null below the first stage, so every spawner
+	here starts at stage 0. Counts are set in gameevents.xml, not here (num/maxAlive/duration are not used by game events).
+	  nmLone     one humanoid zombie (the follower, the visitor)
+	  nmPack     the crate's guards: the POI sleeper mix of the same gamestage (including this pack's zz_VariantThreats variants)
+-->
+<configs>
+	<append xpath="/gamestages">
+		<spawner name="nmLone">
+			<gamestage stage="0"><spawn group="nmLoneT1" num="1" maxAlive="1" duration="1"/></gamestage>
+			<gamestage stage="25"><spawn group="nmLoneT2" num="1" maxAlive="1" duration="1"/></gamestage>
+			<gamestage stage="60"><spawn group="nmLoneT3" num="1" maxAlive="1" duration="1"/></gamestage>
+			<gamestage stage="120"><spawn group="nmLoneT4" num="1" maxAlive="1" duration="1"/></gamestage>
+		</spawner>
+		<spawner name="nmPack">
+			<gamestage stage="0"><spawn group="sleeperHordeStageGS1" num="1" maxAlive="1" duration="1"/></gamestage>
+			<gamestage stage="5"><spawn group="sleeperHordeStageGS5" num="1" maxAlive="1" duration="1"/></gamestage>
+			<gamestage stage="11"><spawn group="sleeperHordeStageGS11" num="1" maxAlive="1" duration="1"/></gamestage>
+			<gamestage stage="18"><spawn group="sleeperHordeStageGS18" num="1" maxAlive="1" duration="1"/></gamestage>
+			<gamestage stage="27"><spawn group="sleeperHordeStageGS27" num="1" maxAlive="1" duration="1"/></gamestage>
+			<gamestage stage="36"><spawn group="sleeperHordeStageGS36" num="1" maxAlive="1" duration="1"/></gamestage>
+			<gamestage stage="46"><spawn group="sleeperHordeStageGS46" num="1" maxAlive="1" duration="1"/></gamestage>
+			<gamestage stage="58"><spawn group="sleeperHordeStageGS58" num="1" maxAlive="1" duration="1"/></gamestage>
+			<gamestage stage="70"><spawn group="sleeperHordeStageGS70" num="1" maxAlive="1" duration="1"/></gamestage>
+			<gamestage stage="82"><spawn group="sleeperHordeStageGS82" num="1" maxAlive="1" duration="1"/></gamestage>
+			<gamestage stage="96"><spawn group="sleeperHordeStageGS96" num="1" maxAlive="1" duration="1"/></gamestage>
+			<gamestage stage="110"><spawn group="sleeperHordeStageGS110" num="1" maxAlive="1" duration="1"/></gamestage>
+			<gamestage stage="125"><spawn group="sleeperHordeStageGS125" num="1" maxAlive="1" duration="1"/></gamestage>
+			<gamestage stage="140"><spawn group="sleeperHordeStageGS140" num="1" maxAlive="1" duration="1"/></gamestage>
+			<gamestage stage="156"><spawn group="sleeperHordeStageGS156" num="1" maxAlive="1" duration="1"/></gamestage>
+			<gamestage stage="172"><spawn group="sleeperHordeStageGS172" num="1" maxAlive="1" duration="1"/></gamestage>
+			<gamestage stage="189"><spawn group="sleeperHordeStageGS189" num="1" maxAlive="1" duration="1"/></gamestage>
+			<gamestage stage="207"><spawn group="sleeperHordeStageGS207" num="1" maxAlive="1" duration="1"/></gamestage>
+			<gamestage stage="225"><spawn group="sleeperHordeStageGS225" num="1" maxAlive="1" duration="1"/></gamestage>
+			<gamestage stage="252"><spawn group="sleeperHordeStageGS252" num="1" maxAlive="1" duration="1"/></gamestage>
+			<gamestage stage="281"><spawn group="sleeperHordeStageGS281" num="1" maxAlive="1" duration="1"/></gamestage>
+			<gamestage stage="311"><spawn group="sleeperHordeStageGS311" num="1" maxAlive="1" duration="1"/></gamestage>
+			<gamestage stage="343"><spawn group="sleeperHordeStageGS343" num="1" maxAlive="1" duration="1"/></gamestage>
+			<gamestage stage="374"><spawn group="sleeperHordeStageGS374" num="1" maxAlive="1" duration="1"/></gamestage>
+			<gamestage stage="407"><spawn group="sleeperHordeStageGS407" num="1" maxAlive="1" duration="1"/></gamestage>
+			<gamestage stage="441"><spawn group="sleeperHordeStageGS441" num="1" maxAlive="1" duration="1"/></gamestage>
+			<gamestage stage="476"><spawn group="sleeperHordeStageGS476" num="1" maxAlive="1" duration="1"/></gamestage>
+			<gamestage stage="512"><spawn group="sleeperHordeStageGS512" num="1" maxAlive="1" duration="1"/></gamestage>
+			<gamestage stage="548"><spawn group="sleeperHordeStageGS548" num="1" maxAlive="1" duration="1"/></gamestage>
+			<gamestage stage="585"><spawn group="sleeperHordeStageGS585" num="1" maxAlive="1" duration="1"/></gamestage>
+		</spawner>
+	</append>
+</configs>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xml>
+	<Name value="zzzz_NightMoments" />
+	<DisplayName value="Night Moments (something real happens out there)" />
+	<Description value="Some nights, one real thing happens: a zombie trails you on the road, a zombie walks into the building you are looting while its lamps flicker out, or a supply crate comes down in the dark with a few zombies drawn to it. At most one a night, never two nights in a row, never in your land claim. Every sound comes from something that is really there. XML only. See README.txt." />
+	<Author value="7DTD mod pack" />
+	<Version value="1.0.0" />
+	<Website value="" />
+</xml>

@@ -1,0 +1,528 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	zzzz_NightMoments 1.0.0 - the three moments and the per-zombie helpers.
+
+	How these run (Assembly-CSharp V3.4): a player's director calls a moment with CallGameEvent allow_client_call="true";
+	a client sends NetPackageGameEventRequest and the server runs the sequence with that player as Target. Every moment:
+	  - is refused outright when the player stands in a land claim or trader area (InSafeZone invert; SpawnEntity with
+	    safe_spawn false also refuses to start there), or sits in a vehicle;
+	  - phase 0 stops quietly if a zombie is already within 20 m (no stacking on a fight; the night's moment is not spent);
+	  - phase 1-2 pauses the director of every player within 60 m, the player who asked included (exclude_target false,
+	    because AddEntitiesToGroup leaves the Target out by default), for 70 s (nmHold). Every player group sets
+	    twitch_negative false: by default GameEventActionSequence.AddEntitiesToGroup drops a player whose Twitch actions
+	    are not Enabled (in cooldown or switched off), who would then never get nmHold or the commit cvars;
+	  - commits (nmArmed 0, nmRest 1, nmLastKind) only after its first real spawn exists;
+	  - is single_instance and finishes well inside the engine's 60 s inactivity limit (refund_inactivity), after which any
+	    unfinished step is skipped, so a moment that cannot find a spot fizzles instead of firing late.
+	Spawns use attack_target false: no Twitch-style 360-degree, 100 m, see-in-the-dark targeting and no forced chase. They
+	are ordinary zombies (SpawnerSource Dynamic: never saved, despawn when far from players) that the server only steers
+	with SetInvestigationPosition, the way WalkerSim2 sends its zombies toward a noise. Every far spawn gets an
+	investigate spot at once, because an unseen Dynamic spawn more than 48 m from players with no investigate spot
+	despawns at its first despawn check (EntityAlive.CheckDespawn IL_0138-IL_01c1).
+-->
+<configs>
+	<append xpath="/gameevents">
+
+		<!-- ================================================================================================
+		     1. THE FOLLOWER (on a road, moving, outside a POI). It appears where you were about 10 s ago, so behind you,
+		        and trails you at a walk for about a minute. Its footsteps come from where it really is.
+		     ================================================================================================ -->
+		<action_sequence name="nm_follower">
+			<property name="action_type" value="Game"/>
+			<property name="allow_while_dead" value="false"/>
+			<property name="single_instance" value="true"/>
+			<property name="category" value="admin"/>
+			<requirement class="InSafeZone"><property name="invert" value="true"/></requirement>
+			<requirement class="InVehicle"><property name="invert" value="true"/></requirement>
+			<requirement class="InPOI"><property name="invert" value="true"/></requirement>
+
+			<action class="Delay">
+				<property name="phase" value="0"/>
+				<property name="time" value="0"/>
+				<property name="phase_on_complete" value="50"/>
+				<requirement class="NearbyEntities"><property name="entity_tags" value="zombie"/><property name="max_distance" value="20"/></requirement>
+			</action>
+
+			<action class="AddEntitiesToGroup">
+				<property name="phase" value="1"/>
+				<property name="group_name" value="nmPlayers"/>
+				<property name="entity_tags" value="player"/>
+				<property name="max_distance" value="60"/>
+				<property name="exclude_target" value="false"/>
+				<property name="twitch_negative" value="false"/>
+			</action>
+			<action class="ModifyCVar">
+				<property name="phase" value="2"/>
+				<property name="target_group" value="nmPlayers"/>
+				<property name="cvar" value="nmHold"/>
+				<property name="operation" value="Set"/>
+				<property name="value" value="70"/>
+			</action>
+			<!-- Remember the spot the player is standing on now. -->
+			<action class="GetNearbyPoint">
+				<property name="phase" value="2"/>
+				<property name="min_distance" value="1"/>
+				<property name="max_distance" value="3"/>
+				<property name="safe_spawn" value="false"/>
+			</action>
+
+			<action class="Delay">
+				<property name="phase" value="3"/>
+				<property name="time" value="10"/>
+			</action>
+
+			<!-- 2-12 m around that spot, on natural ground or road, and at least 15 m from every player (vanilla wandering-horde
+			     spot finder). If the player has not moved on, this keeps trying until the 60 s limit and the moment fizzles. -->
+			<action class="SpawnEntity">
+				<property name="phase" value="4"/>
+				<property name="entity_group" value="nmLone"/>
+				<property name="spawn_count" value="1"/>
+				<property name="spawn_type" value="WanderingHorde"/>
+				<property name="min_distance" value="2"/>
+				<property name="max_distance" value="12"/>
+				<property name="safe_spawn" value="false"/>
+				<property name="attack_target" value="false"/>
+				<property name="add_buffs" value="buffNMThreat,buffNMWalk,buffNMFollower"/>
+				<property name="add_to_group" value="nmThreat"/>
+			</action>
+
+			<action class="ModifyCVar"><property name="phase" value="5"/><property name="target_group" value="nmPlayers"/><property name="cvar" value="nmArmed"/><property name="operation" value="Set"/><property name="value" value="0"/></action>
+			<action class="ModifyCVar"><property name="phase" value="5"/><property name="target_group" value="nmPlayers"/><property name="cvar" value="nmRest"/><property name="operation" value="Set"/><property name="value" value="1"/></action>
+			<action class="ModifyCVar"><property name="phase" value="5"/><property name="target_group" value="nmPlayers"/><property name="cvar" value="nmLastKind"/><property name="operation" value="Set"/><property name="value" value="1"/></action>
+			<action class="ModifyCVar"><property name="phase" value="5"/><property name="target_group" value="nmPlayers"/><property name="cvar" value="nmHold"/><property name="operation" value="Set"/><property name="value" value="0"/></action>
+
+			<!-- First rough steer: a spot 6-14 m from where you are now (not a fix on you), walking, 16 s. It also keeps the
+			     follower from despawning while you walk on: every investigation that ends resets its despawn clock
+			     (ClearInvestigatePosition -> ResetDespawnTime). buffNMFollower takes over every 15 s. -->
+			<action class="GetNearbyPoint">
+				<property name="phase" value="6"/>
+				<property name="min_distance" value="6"/>
+				<property name="max_distance" value="14"/>
+				<property name="safe_spawn" value="false"/>
+			</action>
+			<action class="SetInvestigationPosition">
+				<property name="phase" value="7"/>
+				<property name="target_group" value="nmThreat"/>
+				<property name="time" value="16"/>
+				<property name="is_alert" value="false"/>
+			</action>
+		</action_sequence>
+
+		<!-- ================================================================================================
+		     2. THE VISITOR (inside a POI). One zombie appears outside, 28-42 m away, and walks in: a door it reaches opens
+		        with its own sound. A few seconds after it appears, the building's own lamps go out (6 times in 10, never in a
+		        quest POI) and come back on about 30 s later.
+		     ================================================================================================ -->
+		<action_sequence name="nm_visitor">
+			<property name="action_type" value="Game"/>
+			<property name="allow_while_dead" value="false"/>
+			<property name="single_instance" value="true"/>
+			<property name="category" value="admin"/>
+			<requirement class="InSafeZone"><property name="invert" value="true"/></requirement>
+			<requirement class="InVehicle"><property name="invert" value="true"/></requirement>
+			<requirement class="InPOI"/>
+
+			<action class="Delay">
+				<property name="phase" value="0"/>
+				<property name="time" value="0"/>
+				<property name="phase_on_complete" value="50"/>
+				<requirement class="NearbyEntities"><property name="entity_tags" value="zombie"/><property name="max_distance" value="20"/></requirement>
+			</action>
+
+			<action class="AddEntitiesToGroup">
+				<property name="phase" value="1"/>
+				<property name="group_name" value="nmPlayers"/>
+				<property name="entity_tags" value="player"/>
+				<property name="max_distance" value="60"/>
+				<property name="exclude_target" value="false"/>
+				<property name="twitch_negative" value="false"/>
+			</action>
+			<action class="ModifyCVar">
+				<property name="phase" value="2"/>
+				<property name="target_group" value="nmPlayers"/>
+				<property name="cvar" value="nmHold"/>
+				<property name="operation" value="Set"/>
+				<property name="value" value="70"/>
+			</action>
+
+			<!-- Mobs can only spawn on natural ground and roads (Chunk.CanMobsSpawnAtPos needs Block.CanMobsSpawnOn), so this
+			     is outside the building, never on its roof or inside it. buffNMVisitor sends it toward the building. -->
+			<action class="SpawnEntity">
+				<property name="phase" value="3"/>
+				<property name="entity_group" value="nmLone"/>
+				<property name="spawn_count" value="1"/>
+				<property name="spawn_type" value="WanderingHorde"/>
+				<property name="min_distance" value="28"/>
+				<property name="max_distance" value="42"/>
+				<property name="safe_spawn" value="false"/>
+				<property name="attack_target" value="false"/>
+				<property name="add_buffs" value="buffNMThreat,buffNMWalk,buffNMVisitor,buffNMDoors"/>
+				<property name="add_to_group" value="nmThreat"/>
+			</action>
+
+			<action class="ModifyCVar"><property name="phase" value="4"/><property name="target_group" value="nmPlayers"/><property name="cvar" value="nmArmed"/><property name="operation" value="Set"/><property name="value" value="0"/></action>
+			<action class="ModifyCVar"><property name="phase" value="4"/><property name="target_group" value="nmPlayers"/><property name="cvar" value="nmRest"/><property name="operation" value="Set"/><property name="value" value="1"/></action>
+			<action class="ModifyCVar"><property name="phase" value="4"/><property name="target_group" value="nmPlayers"/><property name="cvar" value="nmLastKind"/><property name="operation" value="Set"/><property name="value" value="2"/></action>
+			<action class="ModifyCVar"><property name="phase" value="4"/><property name="target_group" value="nmPlayers"/><property name="cvar" value="nmHold"/><property name="operation" value="Set"/><property name="value" value="0"/></action>
+
+			<action class="Delay">
+				<property name="phase" value="5"/>
+				<property name="time" value="4-9"/>
+			</action>
+
+			<!-- Not in a quest's POI (a quest may have just restored its power). Action requirements are copied without
+			     their "invert" for InQuestZone (RequirementInQuestZone.CloneChildSettings), so this is a jump instead. -->
+			<action class="Delay">
+				<property name="phase" value="6"/>
+				<property name="time" value="0"/>
+				<property name="phase_on_complete" value="50"/>
+				<requirement class="InQuestZone"/>
+			</action>
+			<!-- The lamps that were on in this POI go out (same index as the vanilla restore-power quests), six times in ten.
+			     When the roll fails the sequence ends here, so the "back on" step never touches lamps the player switched. -->
+			<action class="POISetLightState">
+				<property name="phase" value="7"/>
+				<property name="enable_lights" value="false"/>
+				<property name="index_block_name" value="POILight"/>
+				<property name="phase_on_denied" value="50"/>
+				<requirement class="RandomRoll"><property name="min_max" value="0,100"/><property name="operation" value="LTE"/><property name="value" value="60"/></requirement>
+			</action>
+			<action class="Delay">
+				<property name="phase" value="8"/>
+				<property name="time" value="30"/>
+			</action>
+			<!-- ...and come back on: a flicker you have to live through, not a building left dark for good. -->
+			<action class="POISetLightState">
+				<property name="phase" value="9"/>
+				<property name="enable_lights" value="true"/>
+				<property name="index_block_name" value="POILight"/>
+			</action>
+		</action_sequence>
+
+		<!-- ================================================================================================
+		     3. THE CRATE (outdoors, outside a POI, clear sky). A vanilla air-drop crate opens its parachute about 45 m up and
+		        90-115 m away and comes down with its smoke and lights (vanilla crate behaviour). A small group nearby heard
+		        it; they wait near where they are and run to it once it has landed. Like any air drop it gets a map and compass
+		        marker while the AirDropMarker game option is on (the game's default): sc_General has NavObject supply_drop.
+		     ================================================================================================ -->
+		<action_sequence name="nm_crate">
+			<property name="action_type" value="Game"/>
+			<property name="allow_while_dead" value="false"/>
+			<property name="single_instance" value="true"/>
+			<property name="category" value="admin"/>
+			<requirement class="InSafeZone"><property name="invert" value="true"/></requirement>
+			<requirement class="InVehicle"><property name="invert" value="true"/></requirement>
+			<requirement class="InPOI"><property name="invert" value="true"/></requirement>
+
+			<action class="Delay">
+				<property name="phase" value="0"/>
+				<property name="time" value="0"/>
+				<property name="phase_on_complete" value="50"/>
+				<requirement class="NearbyEntities"><property name="entity_tags" value="zombie"/><property name="max_distance" value="20"/></requirement>
+			</action>
+
+			<action class="AddEntitiesToGroup">
+				<property name="phase" value="1"/>
+				<property name="group_name" value="nmPlayers"/>
+				<property name="entity_tags" value="player"/>
+				<property name="max_distance" value="60"/>
+				<property name="exclude_target" value="false"/>
+				<property name="twitch_negative" value="false"/>
+			</action>
+			<action class="ModifyCVar">
+				<property name="phase" value="2"/>
+				<property name="target_group" value="nmPlayers"/>
+				<property name="cvar" value="nmHold"/>
+				<property name="operation" value="Set"/>
+				<property name="value" value="70"/>
+			</action>
+			<!-- A point in the sky 90-115 m away, 45 m above the player's feet, with a clear line from the player
+			     (so it fails under a roof or in thick forest, and the moment fizzles). -->
+			<action class="GetNearbyPoint">
+				<property name="phase" value="2"/>
+				<property name="min_distance" value="90"/>
+				<property name="max_distance" value="115"/>
+				<property name="safe_spawn" value="false"/>
+				<property name="air_spawn" value="true"/>
+				<property name="yoffset" value="45"/>
+			</action>
+
+			<action class="SpawnContainer">
+				<property name="phase" value="3"/>
+				<property name="entity_names" value="sc_General"/>
+				<property name="spawn_count" value="1"/>
+				<property name="spawn_type" value="Position"/>
+				<property name="safe_spawn" value="false"/>
+				<property name="air_spawn" value="true"/>
+				<property name="spawn_sound" value="Parachute_Opens"/>
+				<property name="add_to_group" value="nmCrate"/>
+			</action>
+
+			<action class="ModifyCVar"><property name="phase" value="4"/><property name="target_group" value="nmPlayers"/><property name="cvar" value="nmArmed"/><property name="operation" value="Set"/><property name="value" value="0"/></action>
+			<action class="ModifyCVar"><property name="phase" value="4"/><property name="target_group" value="nmPlayers"/><property name="cvar" value="nmRest"/><property name="operation" value="Set"/><property name="value" value="1"/></action>
+			<action class="ModifyCVar"><property name="phase" value="4"/><property name="target_group" value="nmPlayers"/><property name="cvar" value="nmLastKind"/><property name="operation" value="Set"/><property name="value" value="4"/></action>
+			<action class="ModifyCVar"><property name="phase" value="4"/><property name="target_group" value="nmPlayers"/><property name="cvar" value="nmHold"/><property name="operation" value="Set"/><property name="value" value="0"/></action>
+
+			<action class="Delay">
+				<property name="phase" value="5"/>
+				<property name="time" value="3"/>
+			</action>
+
+			<!-- The guards: 25-40 m from the crate's point (on the ground below it), at least 15 m from players.
+			     POI-sleeper mix for the gamestage, this pack's variants included (nmPack): 2 / 2-3 / 3 / 3-4, plus 1 when 2+ players are near. -->
+			<action class="SpawnEntity">
+				<property name="phase" value="6"/>
+				<property name="entity_group" value="nmPack"/>
+				<property name="spawn_count" value="2"/>
+				<property name="spawn_type" value="WanderingHorde"/>
+				<property name="min_distance" value="25"/>
+				<property name="max_distance" value="40"/>
+				<property name="safe_spawn" value="false"/>
+				<property name="attack_target" value="false"/>
+				<property name="add_buffs" value="buffNMThreat"/>
+				<property name="add_to_group" value="nmGuard"/>
+				<requirement class="Gamestage"><property name="operation" value="LT"/><property name="game_stage" value="30"/></requirement>
+			</action>
+			<action class="SpawnEntity">
+				<property name="phase" value="6"/>
+				<property name="entity_group" value="nmPack"/>
+				<property name="spawn_count" value="2-3"/>
+				<property name="spawn_type" value="WanderingHorde"/>
+				<property name="min_distance" value="25"/>
+				<property name="max_distance" value="40"/>
+				<property name="safe_spawn" value="false"/>
+				<property name="attack_target" value="false"/>
+				<property name="add_buffs" value="buffNMThreat"/>
+				<property name="add_to_group" value="nmGuard"/>
+				<requirement class="Gamestage"><property name="operation" value="GTE"/><property name="game_stage" value="30"/></requirement>
+				<requirement class="Gamestage"><property name="operation" value="LT"/><property name="game_stage" value="60"/></requirement>
+			</action>
+			<action class="SpawnEntity">
+				<property name="phase" value="6"/>
+				<property name="entity_group" value="nmPack"/>
+				<property name="spawn_count" value="3"/>
+				<property name="spawn_type" value="WanderingHorde"/>
+				<property name="min_distance" value="25"/>
+				<property name="max_distance" value="40"/>
+				<property name="safe_spawn" value="false"/>
+				<property name="attack_target" value="false"/>
+				<property name="add_buffs" value="buffNMThreat"/>
+				<property name="add_to_group" value="nmGuard"/>
+				<requirement class="Gamestage"><property name="operation" value="GTE"/><property name="game_stage" value="60"/></requirement>
+				<requirement class="Gamestage"><property name="operation" value="LT"/><property name="game_stage" value="100"/></requirement>
+			</action>
+			<action class="SpawnEntity">
+				<property name="phase" value="6"/>
+				<property name="entity_group" value="nmPack"/>
+				<property name="spawn_count" value="3-4"/>
+				<property name="spawn_type" value="WanderingHorde"/>
+				<property name="min_distance" value="25"/>
+				<property name="max_distance" value="40"/>
+				<property name="safe_spawn" value="false"/>
+				<property name="attack_target" value="false"/>
+				<property name="add_buffs" value="buffNMThreat"/>
+				<property name="add_to_group" value="nmGuard"/>
+				<requirement class="Gamestage"><property name="operation" value="GTE"/><property name="game_stage" value="100"/></requirement>
+			</action>
+			<!-- One more only when a second player is really here (party_addition would count party members anywhere). -->
+			<action class="SpawnEntity">
+				<property name="phase" value="6"/>
+				<property name="entity_group" value="nmPack"/>
+				<property name="spawn_count" value="1"/>
+				<property name="spawn_type" value="WanderingHorde"/>
+				<property name="min_distance" value="25"/>
+				<property name="max_distance" value="40"/>
+				<property name="safe_spawn" value="false"/>
+				<property name="attack_target" value="false"/>
+				<property name="add_buffs" value="buffNMThreat"/>
+				<property name="add_to_group" value="nmGuard"/>
+				<requirement class="GroupLiveCount"><property name="target_group" value="nmPlayers"/><property name="operation" value="GT"/><property name="count" value="1"/></requirement>
+			</action>
+
+			<!-- Keep them alive while the crate comes down: an investigate spot where they stand (TargetPosition is now the
+			     last guard's spawn spot), walking, for 60 s. -->
+			<action class="SetInvestigationPosition">
+				<property name="phase" value="7"/>
+				<property name="target_group" value="nmGuard"/>
+				<property name="time" value="60"/>
+				<property name="is_alert" value="false"/>
+			</action>
+
+			<!-- Wait for the landing: a ground point next to the crate is only found once it is within 3 m of the ground. -->
+			<action class="GetNearbyPoint">
+				<property name="phase" value="8"/>
+				<property name="target_type" value="TargetGroup_Random"/>
+				<property name="target_group" value="nmCrate"/>
+				<property name="min_distance" value="1"/>
+				<property name="max_distance" value="3"/>
+				<property name="safe_spawn" value="false"/>
+				<requirement class="GroupLiveCount"><property name="target_group" value="nmCrate"/><property name="operation" value="GT"/><property name="count" value="0"/></requirement>
+			</action>
+			<action class="SetInvestigationPosition">
+				<property name="phase" value="9"/>
+				<property name="target_group" value="nmGuard"/>
+				<property name="time" value="120"/>
+				<property name="is_alert" value="true"/>
+			</action>
+		</action_sequence>
+
+		<!-- ================================================================================================
+		     Helper: steer the follower (Target = that zombie; called by its buffNMFollower, server only).
+		     ================================================================================================ -->
+		<action_sequence name="nm_follow_step">
+			<property name="action_type" value="Game"/>
+			<property name="allow_while_dead" value="false"/>
+			<!-- the zombie itself is not inside a land claim or trader area -->
+			<requirement class="InSafeZone"><property name="invert" value="true"/></requirement>
+
+			<action class="AddEntitiesToGroup">
+				<property name="phase" value="0"/>
+				<property name="group_name" value="nmNear"/>
+				<property name="entity_tags" value="player"/>
+				<property name="max_distance" value="80"/>
+				<property name="twitch_negative" value="false"/>
+			</action>
+			<!-- nobody around: stop -->
+			<action class="Delay">
+				<property name="phase" value="1"/>
+				<property name="time" value="0"/>
+				<property name="phase_on_complete" value="50"/>
+				<requirement class="GroupLiveCount"><property name="target_group" value="nmNear"/><property name="operation" value="LTE"/><property name="count" value="0"/></requirement>
+			</action>
+			<!-- somebody within 12 m: no extra steps, no steering (it is close enough to hear and see on its own) -->
+			<action class="Delay">
+				<property name="phase" value="2"/>
+				<property name="time" value="0"/>
+				<property name="phase_on_complete" value="50"/>
+				<requirement class="NearbyEntities"><property name="entity_tags" value="player"/><property name="max_distance" value="12"/></requirement>
+			</action>
+			<!-- Two footsteps from the zombie itself, half the time (zombieferalfootstep has no Noise entry: no AI effect). -->
+			<action class="PlaySound">
+				<property name="phase" value="3"/>
+				<property name="sound" value="zombieferalfootstep"/>
+				<property name="can_disable" value="false"/>
+				<property name="phase_on_denied" value="6"/>
+				<requirement class="RandomRoll"><property name="min_max" value="0,100"/><property name="operation" value="LTE"/><property name="value" value="50"/></requirement>
+			</action>
+			<action class="Delay">
+				<property name="phase" value="4"/>
+				<property name="time" value="0.45"/>
+			</action>
+			<action class="PlaySound">
+				<property name="phase" value="5"/>
+				<property name="sound" value="zombieferalfootstep"/>
+				<property name="can_disable" value="false"/>
+			</action>
+			<!-- somebody within 25 m: stop steering, its own senses decide from here -->
+			<action class="Delay">
+				<property name="phase" value="6"/>
+				<property name="time" value="0"/>
+				<property name="phase_on_complete" value="50"/>
+				<requirement class="NearbyEntities"><property name="entity_tags" value="player"/><property name="max_distance" value="25"/></requirement>
+			</action>
+			<!-- a rough spot 6-14 m from the closest player (not a perfect fix on you) -->
+			<action class="AddClosestEntityToGroup">
+				<property name="phase" value="7"/>
+				<property name="group_name" value="nmClosest"/>
+				<property name="entity_tags" value="player"/>
+				<property name="max_distance" value="80"/>
+				<property name="twitch_negative" value="false"/>
+			</action>
+			<action class="GetNearbyPoint">
+				<property name="phase" value="8"/>
+				<property name="target_type" value="TargetGroup_Random"/>
+				<property name="target_group" value="nmClosest"/>
+				<property name="min_distance" value="6"/>
+				<property name="max_distance" value="14"/>
+				<property name="safe_spawn" value="false"/>
+			</action>
+			<action class="SetInvestigationPosition">
+				<property name="phase" value="9"/>
+				<property name="time" value="16"/>
+				<property name="is_alert" value="false"/>
+			</action>
+		</action_sequence>
+
+		<!-- ================================================================================================
+		     Helper: send the visitor toward the building (Target = that zombie; called by buffNMVisitor, server only).
+		     ================================================================================================ -->
+		<action_sequence name="nm_visit_step">
+			<property name="action_type" value="Game"/>
+			<property name="allow_while_dead" value="false"/>
+			<requirement class="InSafeZone"><property name="invert" value="true"/></requirement>
+
+			<action class="AddEntitiesToGroup">
+				<property name="phase" value="0"/>
+				<property name="group_name" value="nmNear"/>
+				<property name="entity_tags" value="player"/>
+				<property name="max_distance" value="70"/>
+				<property name="twitch_negative" value="false"/>
+			</action>
+			<action class="Delay">
+				<property name="phase" value="1"/>
+				<property name="time" value="0"/>
+				<property name="phase_on_complete" value="50"/>
+				<requirement class="GroupLiveCount"><property name="target_group" value="nmNear"/><property name="operation" value="LTE"/><property name="count" value="0"/></requirement>
+			</action>
+			<!-- already close: let it find you (or not) on its own -->
+			<action class="Delay">
+				<property name="phase" value="2"/>
+				<property name="time" value="0"/>
+				<property name="phase_on_complete" value="50"/>
+				<requirement class="NearbyEntities"><property name="entity_tags" value="player"/><property name="max_distance" value="10"/></requirement>
+			</action>
+			<action class="AddClosestEntityToGroup">
+				<property name="phase" value="3"/>
+				<property name="group_name" value="nmClosest"/>
+				<property name="entity_tags" value="player"/>
+				<property name="max_distance" value="70"/>
+				<property name="twitch_negative" value="false"/>
+			</action>
+			<action class="GetNearbyPoint">
+				<property name="phase" value="4"/>
+				<property name="target_type" value="TargetGroup_Random"/>
+				<property name="target_group" value="nmClosest"/>
+				<property name="min_distance" value="3"/>
+				<property name="max_distance" value="8"/>
+				<property name="safe_spawn" value="false"/>
+			</action>
+			<action class="SetInvestigationPosition">
+				<property name="phase" value="5"/>
+				<property name="time" value="45"/>
+				<property name="is_alert" value="false"/>
+			</action>
+		</action_sequence>
+
+		<!-- ================================================================================================
+		     Helper: the visitor opens a closed door it stands at (Target = that zombie; called by buffNMDoors, server only).
+		     BlockDoorState skips doors in land claims and trader areas (safe_allowed false) and plays the door's own sound.
+		     ================================================================================================ -->
+		<action_sequence name="nm_door_step">
+			<property name="action_type" value="Game"/>
+			<property name="allow_while_dead" value="false"/>
+			<requirement class="InSafeZone"><property name="invert" value="true"/></requirement>
+
+			<action class="BlockDoorState">
+				<property name="phase" value="0"/>
+				<property name="set_open" value="Open"/>
+				<property name="min_offset" value="-1,0,-1"/>
+				<property name="max_offset" value="1,1,1"/>
+				<property name="max_count" value="1"/>
+				<property name="safe_allowed" value="false"/>
+				<property name="phase_on_complete" value="2"/>
+			</action>
+			<!-- no door here: stop -->
+			<action class="Delay">
+				<property name="phase" value="1"/>
+				<property name="time" value="0"/>
+				<property name="phase_on_complete" value="50"/>
+			</action>
+			<!-- a door opened: 8 s without door checks -->
+			<action class="AddBuff">
+				<property name="phase" value="2"/>
+				<property name="buff_name" value="buffNMDoorRest"/>
+			</action>
+		</action_sequence>
+
+	</append>
+</configs>

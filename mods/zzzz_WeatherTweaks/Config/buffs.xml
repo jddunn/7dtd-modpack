@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-	Wasteland storm: keep the tint, blur, phantom footsteps, slow and damage that carry the tension, but drop the
-	"drunk" camera sway (every ~17 s outdoors) and thin the in-head geiger clicks from a 25% roll per second
+	Wasteland storm: keep the tint, blur, slow and damage that carry the tension, but drop the in-head phantom footsteps and
+	the "drunk" camera sway (every ~17 s outdoors), and thin the in-head geiger clicks from a 25% roll per second
 	(about 15 a minute) to 8% (about 5 a minute). The game removes a weather buff whenever the player has any roof
 	overhead (EntityPlayerLocal.WeatherBuffUpdate), so everything in a storm buff happens outdoors only.
 	Atmospheric Weather's wind camera roll is switched off separately, in its Config.json (see patches.json).
@@ -95,13 +95,11 @@
 		</effect_group>
 	</append>
 
-	<!-- Phantom footsteps: every RandomRoll with seed_type Random in one buff update reads the same number (RandomRoll.IsValid seeds
-	     from Environment.TickCount), so the 20 in-head footsteps fired together about once every 100 s, one of them a sound that does
-	     not exist (barehvystep). Keep one crawler step on the top 1% of the roll, which never coincides with the geiger click (0-8),
-	     the -1 HP tick (0-5) or the blur (0-3). -->
-	<remove xpath="/buffs/buff[@name='buffWasteland_Storm']//triggered_effect[@action='PlaySound'][@play_in_head='true'][@sound!='buff_geiger_counter'][@sound!='crawlerstepgravel']"/>
-	<set xpath="/buffs/buff[@name='buffWasteland_Storm']//triggered_effect[@action='PlaySound'][@sound='crawlerstepgravel']/requirement[@name='RandomRoll']/@operation">GTE</set>
-	<set xpath="/buffs/buff[@name='buffWasteland_Storm']//triggered_effect[@action='PlaySound'][@sound='crawlerstepgravel']/requirement[@name='RandomRoll']/@value">99</set>
+	<!-- Phantom footsteps: Atmospheric Weather's wasteland storm played 20 footstep sounds inside the player's head with no
+	     entity making them (every RandomRoll with seed_type Random in one buff update reads the same number, so they fired
+	     together about once every 100 s; one of them, barehvystep, does not exist). In this pack a footstep always comes from
+	     something real (a zombie walking, Night Moments' follower or visitor), so all of them go. The geiger click stays. -->
+	<remove xpath="/buffs/buff[@name='buffWasteland_Storm']//triggered_effect[@action='PlaySound'][@play_in_head='true'][@sound!='buff_geiger_counter']"/>
 
 	<!-- Atmospheric Weather's heat stroke and frostbite were hidden buffs with no text: show them with their cures (Localization.csv),
 	     and warn about them in the vanilla Sweltering and Freezing texts (new keys, so the vanilla ones stay intact). -->

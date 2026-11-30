@@ -1,11 +1,12 @@
-zzzz_WeatherTweaks 1.1.0 (needs AtmosphericWeather)
+zzzz_WeatherTweaks 1.2.0 (needs AtmosphericWeather)
 ===================================================
 Keeps Atmospheric Weather's look and sound, and removes what made it overwhelming or unreadable:
 - Wasteland "horde fog" weather is never chosen. While it lasted, the weather mod's code kept up to
   64 sprinting blood-moon zombies alive (many radiated, charged or infernal) outside every spawn cap,
   at any gamestage.
 - Wasteland storm: no more "drunk" camera sway; in-head geiger clicks drop from about 15 to about 5 a
-  minute; the phantom footsteps are one crawler step about every 100 s (they fired as a burst of 20).
+  minute; no phantom footsteps (the storm played 20 fake footsteps in your head at once, about every
+  100 s), so every footstep you hear comes from something real.
 - Storms in the burnt forest, desert, snow and wasteland kill again, as in vanilla: a blinking storm
   icon counts down your time outside, 30 s plus 30 s for each point of clothing insulation (up to
   2.5 minutes in four T3 pieces). Then you lose 2 health a second (4 in the wasteland), half with the
@@ -31,3 +32,4 @@ Atmospheric Weather removes, so they do nothing here; their healing still works.
 clicks; wind camera roll off (installer).
 1.1.0: storms kill outside again (with a countdown) but last about 4 hours; believable heat; heat
 stroke, frostbite and lightning are shown with their texts; one phantom footstep instead of a burst.
+1.2.0: no phantom footsteps at all in the wasteland storm (1.1.0 kept one about every 100 s).

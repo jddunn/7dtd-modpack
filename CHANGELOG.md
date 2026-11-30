@@ -4,6 +4,65 @@ Newest first. The pack's own modlets also list their changes at the end of their
 (in [`mods/`](mods)). Every line edit to another mod's settings file is in
 [`patches.json`](patches.json).
 
+## 1.4.0 (2026-11-30)
+
+Not yet played in game. The 1.4.0 changes have passed static checks only (the XML merged with the
+game's own files, facts read from the game's code, the dog's DLL built and checked against the
+game's), plus the installer into a test folder (fresh and over 1.3.0) and a dedicated server
+started with the whole pack without new warnings. Their numbers are first values and may change
+after play.
+
+### Night moments (new zzzz_NightMoments 1.0.0)
+- Some nights one real thing happens out there, at most one a night, never two nights in a row,
+  never the same kind twice in a row, never on day 1, never on a blood moon and never inside a land
+  claim or trader area: a zombie trails you at a walk on a road at night, a zombie walks into the
+  building you are looting (a door it reaches opens, even a locked one, until it has noticed
+  someone, and about 6 times in 10 the building's own lamps go out for about half a minute), or a
+  supply crate comes down in the dark with a few zombies drawn to it (like any air drop it is marked
+  on your map and compass unless Mark Air Drops is No, as in the pack's settings codes). Every sound
+  comes from something that is really there.
+- Nothing to set up. In the F1 console, `cvar set nmOff 1` switches them off for you and
+  `cvar set nmChance 30` changes the nightly chance (default 50). The game allows `cvar` only to the
+  host and admins; the host can set a friend's value with `-p <playerId>` (not yet tried with a
+  second player).
+
+### Your dog's senses (new zzzz_DogSenses 1.0.0, needs K9 Companion)
+- Your adopted dog turns toward a zombie, dangerous animal or bandit you can't see yet and growls once.
+  It misses some, stays quiet in fights, and warns at most about 6 times a day and 5 a night.
+- It whines a few times when badly hurt and whimpers when downed; it gets restless before a blood moon.
+- Its random wolf calls come every 1.5-3 minutes (were every 12-25 seconds).
+- Nothing on the HUD or map, and it never fights more because of this: apart from turning the dog to
+  look, the only thing it changes on the dog is the timer of its random calls.
+- The pack's first modlet with code: a small DLL (no Harmony), built from `src/DogSenses` with
+  `src\DogSenses\build.ps1`. It runs on the host or server only. Without K9 Companion it does nothing
+  and writes one line to the log. Its numbers are in its `Settings.xml` (the installer puts the
+  defaults back on every run).
+
+### Old-school nights (new zzzz_OldSchool 1.0.0)
+- Nights are darker, like the early game, and the moon matters: in the middle of the night about 20%
+  darker under a full moon and on blood moons, about 40% on the darkest night of the moon's 7-night
+  cycle (nights 4, 11, 18...), about 30% on average; inside buildings at night about 20%. Days
+  outdoors are unchanged. Brightness 55-65% lightens nights for one player.
+
+### Honest sounds (zzzz_WeatherTweaks 1.2.0)
+- The wasteland storm no longer plays a phantom footstep in your head (1.1.0 kept one about every
+  100 s): every footstep you hear comes from something real. Its geiger clicks stay.
+
+### Food (zzzz_CompanionBalance 1.5.0)
+- Kitsune Kitchen dishes smell like the vanilla dishes they are built on when you eat them (10, 25 or
+  50 m for about 90 s); they had no smell. Harvest Pot Pie and drinks stay smell-free. The Gumbo's text
+  no longer says it keeps zombies away, in every language (the English text replaces Kitsune
+  Kitchen's translations of that one description).
+
+### Installer and docs
+- The installer itself is unchanged; it now installs 25 mod folders (16 downloaded, 9 of the pack's
+  own) and still reports 47 edits.
+- "Old-school options (optional)" in the README: no intro quest or challenges, building names without
+  skulls, a blood moon on exactly every 7th night, less music, and what turning off zombie digging
+  costs. None is needed: the defaults and Nomad are still the recommended start.
+- The Brightness tip now explains the darker nights.
+- "What the installer does" says where the dog's DLL comes from and how to rebuild it.
+
 ## 1.3.0 (2026-11-30)
 
 ### Difficulty and docs

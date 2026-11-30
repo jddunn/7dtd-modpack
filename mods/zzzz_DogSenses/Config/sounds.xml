@@ -1,0 +1,76 @@
+<configs>
+	<!-- zzzz_DogSenses 1.0.0: the dog's warning sounds. They reuse vanilla wolf clips (no new assets) on the "Mouth" channel
+	     at priority 2, so they cut through the dog's idle call (wolfroam is priority 6; a lower number wins:
+	     Audio.Manager.Play(Entity,...) IL_0223-IL_0291).
+	     NO <Noise> element on purpose: the noise volume stays 0 (Audio.NoiseData..ctor), so zombies, the heat map and
+	     WalkerSim ignore these sounds (AIDirector.NotifyNoise; WalkerSim Sound.NotifyNoise skips reach below 4 m).
+	     NO DistantFadeStart/End: without a DistantClip they do not fade, they stop the sound for every listener beyond
+	     DistantFadeStart and leak an AudioSource (Audio.Manager.Play IL_02f1-IL_04a7). How far each one carries is set by
+	     its AudioSource prefab (LoadAudio IL_005b-IL_0070) and is still to be checked by ear in play.
+	     Pitch: the engine raises anything below 0.85 to 0.85 (Audio.Manager.SetPitch IL_0000-IL_002b), so every pitch here
+	     is 0.85 or more. Which clip sounds like a growl, a whine or a howl is still to be checked by ear in play ("dogsenses test <name>"). -->
+	<append xpath="/Sounds">
+
+		<!-- Growl: something hostile you have not seen (zombie, wild animal or bandit). The K9 dog never plays wolfsense itself. -->
+		<SoundDataNode name="k9senses_growl"> <AudioSource name="@:Sounds/Prefabs/AudioSource_CreatureSenseAlert.prefab"/>
+			<AudioClip ClipName="@:Sounds/Animals/Wolf/wolfsense1.wav"/>
+			<AudioClip ClipName="@:Sounds/Animals/Wolf/wolfsense2.wav"/>
+			<AudioClip ClipName="@:Sounds/Animals/Wolf/wolfsense3.wav"/>
+			<AudioClip ClipName="@:Sounds/Animals/Wolf/wolfsense4.wav"/>
+			<AudioClip ClipName="@:Sounds/Animals/Wolf/wolfsense5.wav"/>
+			<AudioClip ClipName="@:Sounds/Animals/Wolf/wolfsense6.wav"/>
+			<Channel name="Mouth"/>
+			<Priority name="2"/>
+			<maxVoicesPerEntity value="1"/>
+			<LowestPitch name="0.85"/>
+			<HighestPitch name="0.92"/>
+			<LocalCrouchVolumeScale value="1.0"/> <CrouchNoiseScale value="0.5"/> <NoiseScale value="1"/> <MaxVoices value="4"/> <MaxRepeatRate value="1"/> </SoundDataNode>
+
+		<!-- Whine: badly hurt (below 30% health), a few times after the fight. -->
+		<SoundDataNode name="k9senses_whine"> <AudioSource name="@:Sounds/Prefabs/AudioSource_Pain.prefab"/>
+			<AudioClip ClipName="@:Sounds/Animals/Wolf/wolfgiveup1.wav"/>
+			<AudioClip ClipName="@:Sounds/Animals/Wolf/wolfgiveup2.wav"/>
+			<Channel name="Mouth"/>
+			<Priority name="2"/>
+			<maxVoicesPerEntity value="1"/>
+			<LowestPitch name="1.1"/>
+			<HighestPitch name="1.2"/>
+			<LocalCrouchVolumeScale value="1.0"/> <CrouchNoiseScale value="0.5"/> <NoiseScale value="1"/> <MaxVoices value="4"/> <MaxRepeatRate value="1"/> </SoundDataNode>
+
+		<!-- Whimper: downed, waiting for you. Higher than the whine. -->
+		<SoundDataNode name="k9senses_whimper"> <AudioSource name="@:Sounds/Prefabs/AudioSource_Pain.prefab"/>
+			<AudioClip ClipName="@:Sounds/Animals/Wolf/wolfgiveup1.wav"/>
+			<AudioClip ClipName="@:Sounds/Animals/Wolf/wolfgiveup2.wav"/>
+			<Channel name="Mouth"/>
+			<Priority name="2"/>
+			<maxVoicesPerEntity value="1"/>
+			<LowestPitch name="1.25"/>
+			<HighestPitch name="1.35"/>
+			<LocalCrouchVolumeScale value="1.0"/> <CrouchNoiseScale value="0.5"/> <NoiseScale value="1"/> <MaxVoices value="4"/> <MaxRepeatRate value="1"/> </SoundDataNode>
+
+		<!-- Uneasy: at most once a day around a blood moon; a different clip family from the hurt whine (dire wolf). -->
+		<SoundDataNode name="k9senses_uneasy"> <AudioSource name="@:Sounds/Prefabs/AudioSource_CreatureSenseAlert.prefab"/>
+			<AudioClip ClipName="@:Sounds/Animals/Wolf/wolfdiregiveup1.wav"/>
+			<AudioClip ClipName="@:Sounds/Animals/Wolf/wolfdiregiveup2.wav"/>
+			<Channel name="Mouth"/>
+			<Priority name="2"/>
+			<maxVoicesPerEntity value="1"/>
+			<LowestPitch name="1.0"/>
+			<HighestPitch name="1.08"/>
+			<LocalCrouchVolumeScale value="1.0"/> <CrouchNoiseScale value="0.5"/> <NoiseScale value="1"/> <MaxVoices value="4"/> <MaxRepeatRate value="1"/> </SoundDataNode>
+
+		<!-- Howl: only used if Settings.xml sets Howl true (after a listening test). Dire-wolf roam clips, not the dog's own idle wolfroam. -->
+		<SoundDataNode name="k9senses_howl"> <AudioSource name="@:Sounds/Prefabs/AudioSource_CreaturesLG.prefab"/>
+			<AudioClip ClipName="@:Sounds/Animals/Wolf/wolfdireroam1.wav"/>
+			<AudioClip ClipName="@:Sounds/Animals/Wolf/wolfdireroam2.wav"/>
+			<AudioClip ClipName="@:Sounds/Animals/Wolf/wolfdireroam3.wav"/>
+			<AudioClip ClipName="@:Sounds/Animals/Wolf/wolfdireroam4.wav"/>
+			<Channel name="Mouth"/>
+			<Priority name="2"/>
+			<maxVoicesPerEntity value="1"/>
+			<LowestPitch name="0.85"/>
+			<HighestPitch name="0.9"/>
+			<LocalCrouchVolumeScale value="1.0"/> <CrouchNoiseScale value="0.5"/> <NoiseScale value="1"/> <MaxVoices value="4"/> <MaxRepeatRate value="1"/> </SoundDataNode>
+
+	</append>
+</configs>

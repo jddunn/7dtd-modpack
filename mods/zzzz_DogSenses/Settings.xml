@@ -1,0 +1,18 @@
+<!-- Optional. Every value here is also the built-in default; delete a line to keep the default.
+     Read once when the game starts (DogSenses.Settings.Load). Unknown names are reported in the log and ignored.
+     The host's (or server's) file decides; clients do nothing. -->
+<DogSenses>
+	<Enabled>true</Enabled>
+	<DayRange>20</DayRange>
+	<NightRange>20</NightRange>
+	<NoticeChance>0.75</NoticeChance>
+	<SleeperChance>0</SleeperChance>
+	<OwnerMaxDistance>30</OwnerMaxDistance>
+	<GrowlCooldown>45</GrowlCooldown>
+	<MaxGrowlsPerDay>6</MaxGrowlsPerDay>
+	<MaxGrowlsPerNight>5</MaxGrowlsPerNight>
+	<HurtFraction>0.3</HurtFraction>
+	<WhinesPerEpisode>3</WhinesPerEpisode>
+	<Restless>true</Restless>
+	<Howl>false</Howl>
+</DogSenses>

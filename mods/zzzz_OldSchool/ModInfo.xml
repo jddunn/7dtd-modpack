@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xml>
+	<Name value="zzzz_OldSchool" />
+	<DisplayName value="Old-School Nights (darker nights, the moon matters)" />
+	<Description value="Darker nights like the early game: in the middle of the night, outdoors has about 30% less light on average (20% under a full moon and on blood moons, 40% on the darkest night of the moon's 7-night cycle), and inside buildings about 20% less. Days outdoors are unchanged. XML only (worldglobal.xml). See README.txt." />
+	<Author value="7DTD mod pack" />
+	<Version value="1.0.0" />
+	<Website value="" />
+</xml>

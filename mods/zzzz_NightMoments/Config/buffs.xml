@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	zzzz_NightMoments 1.0.0 - buffs.
+
+	1. The director. It lives in the vanilla always-on player buff buffStatusCheck01 (update_rate 2 s), so the modlet adds
+	   no buff to players and can be removed from a save without "Buff Class not found" errors. Every effect is gated by
+	   IsLocalPlayer: remote copies of a player also tick their buffs on the host, and only the owner may run the director.
+	   Cvars (player): nmOff nmChance nmForce (player switches), nmNight nmArmed nmWait nmRest nmHold nmLastKind (state,
+	   saved), .nmChanceEff .nmEdge .nmSkip .nmRoll .nmPick .nmRetry (scratch, "." = never saved or sent).
+	   Moment kinds (nmLastKind): 1 follower, 2 visitor, 4 crate (3 is reserved for a later honest car alarm).
+	2. Buffs on the zombies a moment spawns. They are never saved: game-event spawns are SpawnerSource Dynamic,
+	   EntityEnemy.IsSavedToFile is false for them while alive, and these buffs are remove_on_death.
+
+	TUNING (edit here):
+	  50          nightly chance that a night gets a moment, in % (a player can override with: cvar set nmChance 1-100)
+	  45,540      seconds into the night before the first try (a night is 15 real minutes at the default 60-minute day)
+	  20          seconds between tries while a moment is pending
+	  0.4         a moment never starts while the player is below 40% health
+	  60          outdoor pick split: 1-60 follower (only on a road and moving), 61-100 crate
+	  -0.7        buffNMWalk: a moment zombie that has not noticed anyone moves at 30% of its chase speed
+-->
+<configs>
+	<append xpath="/buffs/buff[@name='buffStatusCheck01']">
+		<effect_group name="zzzz_NightMoments director">
+			<requirement name="IsLocalPlayer"/>
+			<requirement name="CVarCompare" cvar="nmOff" operation="Equals" value="0"/>
+
+			<!-- Nightly chance: 50, or the player's own nmChance if set. -->
+			<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar=".nmChanceEff" operation="set" value="50"/>
+			<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar=".nmChanceEff" operation="set" value="@nmChance">
+				<requirement name="CVarCompare" cvar="nmChance" operation="GT" value="0"/>
+			</triggered_effect>
+
+			<!-- A. Daylight: tonight's plan expires. -->
+			<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar="nmNight" operation="set" value="0">
+				<requirement name="!IsNight"/>
+			</triggered_effect>
+			<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar="nmArmed" operation="set" value="0">
+				<requirement name="!IsNight"/>
+			</triggered_effect>
+
+			<!-- B. Dusk: the first update of a night (nmNight is saved, so a reload in the middle of a night is not a new night). -->
+			<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar=".nmEdge" operation="set" value="1">
+				<requirement name="IsNight"/>
+				<requirement name="CVarCompare" cvar="nmNight" operation="Equals" value="0"/>
+			</triggered_effect>
+			<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar="nmNight" operation="set" value="1">
+				<requirement name="IsNight"/>
+			</triggered_effect>
+			<!-- B1. Rest night after a moment: never two nights in a row. -->
+			<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar=".nmSkip" operation="set" value="1">
+				<requirement name="CVarCompare" cvar=".nmEdge" operation="Equals" value="1"/>
+				<requirement name="CVarCompare" cvar="nmRest" operation="GT" value="0"/>
+			</triggered_effect>
+			<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar="nmRest" operation="subtract" value="1">
+				<requirement name="CVarCompare" cvar=".nmEdge" operation="Equals" value="1"/>
+				<requirement name="CVarCompare" cvar="nmRest" operation="GT" value="0"/>
+			</triggered_effect>
+			<!-- B2. Roll: never on day 1, never on a blood moon night, and only at a real dusk (not on a login after midnight). -->
+			<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar=".nmRoll" operation="set" value="randomInt(1,100)">
+				<requirement name="CVarCompare" cvar=".nmEdge" operation="Equals" value="1"/>
+				<requirement name="CVarCompare" cvar=".nmSkip" operation="Equals" value="0"/>
+				<requirement name="IsDayNumber" operation="GTE" value="2"/>
+				<requirement name="!IsBloodMoon"/>
+				<requirement name="TimeOfDay" operation="GTE" value="1200"/>
+			</triggered_effect>
+			<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar="nmArmed" operation="set" value="1">
+				<requirement name="CVarCompare" cvar=".nmEdge" operation="Equals" value="1"/>
+				<requirement name="CVarCompare" cvar=".nmRoll" operation="GTE" value="1"/>
+				<requirement name="CVarCompare" cvar=".nmRoll" operation="LTE" value="@.nmChanceEff"/>
+			</triggered_effect>
+			<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar="nmWait" operation="set" value="randomInt(45,540)">
+				<requirement name="CVarCompare" cvar=".nmEdge" operation="Equals" value="1"/>
+				<requirement name="CVarCompare" cvar=".nmRoll" operation="GTE" value="1"/>
+				<requirement name="CVarCompare" cvar=".nmRoll" operation="LTE" value="@.nmChanceEff"/>
+			</triggered_effect>
+			<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar=".nmEdge" operation="set" value="0"/>
+			<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar=".nmSkip" operation="set" value="0"/>
+			<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar=".nmRoll" operation="set" value="0"/>
+
+			<!-- C. Test switch (console: cvar set nmForce 1, at night): a moment is tried within a few seconds. -->
+			<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar="nmArmed" operation="set" value="1">
+				<requirement name="CVarCompare" cvar="nmForce" operation="GT" value="0"/>
+				<requirement name="IsNight"/>
+			</triggered_effect>
+			<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar="nmWait" operation="set" value="4">
+				<requirement name="CVarCompare" cvar="nmForce" operation="GT" value="0"/>
+				<requirement name="IsNight"/>
+			</triggered_effect>
+			<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar="nmHold" operation="set" value="0">
+				<requirement name="CVarCompare" cvar="nmForce" operation="GT" value="0"/>
+				<requirement name="IsNight"/>
+			</triggered_effect>
+			<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar="nmLastKind" operation="set" value="0">
+				<requirement name="CVarCompare" cvar="nmForce" operation="GT" value="0"/>
+				<requirement name="IsNight"/>
+			</triggered_effect>
+			<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar="nmForce" operation="set" value="0">
+				<requirement name="CVarCompare" cvar="nmForce" operation="GT" value="0"/>
+				<requirement name="IsNight"/>
+			</triggered_effect>
+
+			<!-- D. Clocks (this buff updates every 2 s). -->
+			<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar="nmWait" operation="subtract" value="2">
+				<requirement name="CVarCompare" cvar="nmArmed" operation="Equals" value="1"/>
+				<requirement name="CVarCompare" cvar="nmWait" operation="GT" value="0"/>
+			</triggered_effect>
+			<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar="nmHold" operation="subtract" value="2">
+				<requirement name="CVarCompare" cvar="nmHold" operation="GT" value="0"/>
+			</triggered_effect>
+			<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar=".nmRetry" operation="subtract" value="2">
+				<requirement name="CVarCompare" cvar=".nmRetry" operation="GT" value="0"/>
+			</triggered_effect>
+
+			<!-- E. Try to start tonight's moment. The server checks the rest (land claim, trader, inside or outside a POI, a
+			     zombie already close). If the server says no, nothing happens and the next try is 20 s later. When a moment
+			     really starts, the server sets nmHold (pause) and then nmArmed 0 / nmRest 1 / nmLastKind for every player
+			     within 60 m, the one who asked included (exclude_target false). Indoors-but-not-in-a-POI (a porch, a tree
+			     canopy) asks for the visitor and an outdoor moment in the same update; the server's InPOI requirement makes
+			     the two exclusive, so at most one of them can start. -->
+			<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar=".nmPick" operation="set" value="randomInt(1,100)">
+				<requirement name="IsNight"/>
+				<requirement name="!IsBloodMoon"/>
+				<requirement name="CVarCompare" cvar="nmArmed" operation="Equals" value="1"/>
+				<requirement name="CVarCompare" cvar="nmWait" operation="LTE" value="0"/>
+				<requirement name="CVarCompare" cvar="nmHold" operation="LTE" value="0"/>
+				<requirement name="CVarCompare" cvar=".nmRetry" operation="LTE" value="0"/>
+				<requirement name="!IsAttachedToEntity"/>
+				<requirement name="StatComparePercCurrentToMax" stat="Health" operation="GTE" value="0.4"/>
+			</triggered_effect>
+			<!-- E1. Under a roof (the server also requires that the player is inside a POI): the visitor. -->
+			<triggered_effect trigger="onSelfBuffUpdate" action="CallGameEvent" event="nm_visitor" allow_client_call="true">
+				<requirement name="IsNight"/>
+				<requirement name="!IsBloodMoon"/>
+				<requirement name="CVarCompare" cvar="nmArmed" operation="Equals" value="1"/>
+				<requirement name="CVarCompare" cvar="nmWait" operation="LTE" value="0"/>
+				<requirement name="CVarCompare" cvar="nmHold" operation="LTE" value="0"/>
+				<requirement name="CVarCompare" cvar=".nmRetry" operation="LTE" value="0"/>
+				<requirement name="!IsAttachedToEntity"/>
+				<requirement name="StatComparePercCurrentToMax" stat="Health" operation="GTE" value="0.4"/>
+				<requirement name="IsIndoors"/>
+				<requirement name="CVarCompare" cvar="nmLastKind" operation="NotEquals" value="2"/>
+			</triggered_effect>
+			<!-- E2. On a road and moving (the server also requires: not inside a POI): the follower. -->
+			<triggered_effect trigger="onSelfBuffUpdate" action="CallGameEvent" event="nm_follower" allow_client_call="true">
+				<requirement name="IsNight"/>
+				<requirement name="!IsBloodMoon"/>
+				<requirement name="CVarCompare" cvar="nmArmed" operation="Equals" value="1"/>
+				<requirement name="CVarCompare" cvar="nmWait" operation="LTE" value="0"/>
+				<requirement name="CVarCompare" cvar="nmHold" operation="LTE" value="0"/>
+				<requirement name="CVarCompare" cvar=".nmRetry" operation="LTE" value="0"/>
+				<requirement name="!IsAttachedToEntity"/>
+				<requirement name="StatComparePercCurrentToMax" stat="Health" operation="GTE" value="0.4"/>
+				<requirement name="!HasBuff" buff="buffBurnt_Storm,buffDesert_Storm,buffSnow_Storm,buffWasteland_Storm"/>
+				<requirement name="BlockStandingOn" tags="terrAsphalt,terrGravel"/>
+				<requirement name="EntityHasMovementTag" tags="walking,running"/>
+				<requirement name="CVarCompare" cvar=".nmPick" operation="LTE" value="60"/>
+				<requirement name="CVarCompare" cvar="nmLastKind" operation="NotEquals" value="1"/>
+			</triggered_effect>
+			<!-- E3. Outdoors, no deadly storm (the server also requires: not inside a POI, and a clear line to the sky): the crate. -->
+			<triggered_effect trigger="onSelfBuffUpdate" action="CallGameEvent" event="nm_crate" allow_client_call="true">
+				<requirement name="IsNight"/>
+				<requirement name="!IsBloodMoon"/>
+				<requirement name="CVarCompare" cvar="nmArmed" operation="Equals" value="1"/>
+				<requirement name="CVarCompare" cvar="nmWait" operation="LTE" value="0"/>
+				<requirement name="CVarCompare" cvar="nmHold" operation="LTE" value="0"/>
+				<requirement name="CVarCompare" cvar=".nmRetry" operation="LTE" value="0"/>
+				<requirement name="!IsAttachedToEntity"/>
+				<requirement name="StatComparePercCurrentToMax" stat="Health" operation="GTE" value="0.4"/>
+				<requirement name="!HasBuff" buff="buffBurnt_Storm,buffDesert_Storm,buffSnow_Storm,buffWasteland_Storm"/>
+				<requirement name="CVarCompare" cvar=".nmPick" operation="GT" value="60"/>
+				<requirement name="CVarCompare" cvar="nmLastKind" operation="NotEquals" value="4"/>
+			</triggered_effect>
+			<!-- E4. Next try in 20 s. -->
+			<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar=".nmRetry" operation="set" value="20">
+				<requirement name="IsNight"/>
+				<requirement name="!IsBloodMoon"/>
+				<requirement name="CVarCompare" cvar="nmArmed" operation="Equals" value="1"/>
+				<requirement name="CVarCompare" cvar="nmWait" operation="LTE" value="0"/>
+				<requirement name="CVarCompare" cvar="nmHold" operation="LTE" value="0"/>
+				<requirement name="CVarCompare" cvar=".nmRetry" operation="LTE" value="0"/>
+				<requirement name="!IsAttachedToEntity"/>
+				<requirement name="StatComparePercCurrentToMax" stat="Health" operation="GTE" value="0.4"/>
+			</triggered_effect>
+		</effect_group>
+	</append>
+
+	<append xpath="/buffs">
+		<!-- Marker on everything a moment spawns. Dog's Senses always notices a zombie that carries it (still with its
+		     cooldowns), so "a growl right before the footsteps" happens; it also shows in debug views. -->
+		<buff name="buffNMThreat" hidden="true" remove_on_death="true">
+			<stack_type value="ignore"/>
+			<duration value="600"/>
+		</buff>
+
+		<!-- A moment zombie that has not noticed anyone walks instead of running. Zombies investigate a spot at their chase
+		     speed (EAIApproachSpot paths at GetMoveSpeedAggro, Run or Sprint at night); passive RunSpeed (134) is applied at the
+		     end of EntityHuman.GetMoveSpeedAggro. _notAlerted is 0 as soon as it has an attack target or alertness ticks
+		     (EntityAlive.OnUpdateEntity IL_03c8-IL_03f9), so a zombie that has seen you chases at full speed. -->
+		<buff name="buffNMWalk" hidden="true" remove_on_death="true">
+			<stack_type value="ignore"/>
+			<duration value="120"/>
+			<effect_group>
+				<passive_effect name="RunSpeed" operation="perc_add" value="-0.7">
+					<requirement name="CVarCompare" cvar="_notAlerted" operation="GT" value="0"/>
+				</passive_effect>
+			</effect_group>
+		</buff>
+
+		<!-- The follower: nm_follower itself gives the first rough steer when it spawns. Then every 15 s for 60 s the server
+		     sends it toward a spot 6-14 m from the closest player within 80 m, and lets it be heard while it is 12+ m away.
+		     It stops steering once a player is within 25 m (its own senses decide from there), once it has noticed someone,
+		     or inside a land claim or trader area. -->
+		<buff name="buffNMFollower" hidden="true" remove_on_death="true">
+			<stack_type value="ignore"/>
+			<duration value="60"/>
+			<update_rate value="15"/>
+			<effect_group>
+				<requirement name="CVarCompare" cvar="_notAlerted" operation="GT" value="0"/>
+				<triggered_effect trigger="onSelfBuffUpdate" action="CallGameEvent" event="nm_follow_step"/>
+			</effect_group>
+		</buff>
+
+		<!-- The visitor: sent once toward the building (a spot 3-8 m from the closest player), and once more after 40 s if it
+		     has not noticed anyone yet. -->
+		<buff name="buffNMVisitor" hidden="true" remove_on_death="true">
+			<stack_type value="ignore"/>
+			<duration value="40"/>
+			<effect_group>
+				<triggered_effect trigger="onSelfBuffStart" action="CallGameEvent" event="nm_visit_step"/>
+			</effect_group>
+			<effect_group>
+				<requirement name="CVarCompare" cvar="_notAlerted" operation="GT" value="0"/>
+				<triggered_effect trigger="onSelfBuffFinish" action="CallGameEvent" event="nm_visit_step"/>
+			</effect_group>
+		</buff>
+
+		<!-- The visitor: a closed door it is standing at (within 1 block) opens, with the door's own sound. Only while
+		     it has not noticed anyone (_notAlerted, as in buffNMVisitor): once it has seen you it bashes doors like any
+		     zombie, so a closed door still protects you in a chase. -->
+		<buff name="buffNMDoors" hidden="true" remove_on_death="true">
+			<stack_type value="ignore"/>
+			<duration value="120"/>
+			<update_rate value="3"/>
+			<effect_group>
+				<requirement name="CVarCompare" cvar="_notAlerted" operation="GT" value="0"/>
+				<requirement name="!HasBuff" buff="buffNMDoorRest"/>
+				<triggered_effect trigger="onSelfBuffUpdate" action="CallGameEvent" event="nm_door_step"/>
+			</effect_group>
+		</buff>
+		<!-- After a door opens: 8 s without door checks, so the door is not "opened" again while the zombie walks through. -->
+		<buff name="buffNMDoorRest" hidden="true" remove_on_death="true">
+			<stack_type value="ignore"/>
+			<duration value="8"/>
+		</buff>
+	</append>
+</configs>

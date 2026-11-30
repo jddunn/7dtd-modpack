@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	zzzz_NightMoments 1.0.0 - who the lone threats are. Vanilla classes only (no new entity classes), humanoid walkers
+	that open no special tricks: no cops (explode), spiders (jump), screamers, demolishers, charged or infernal variants.
+	The follower and the visitor use nmLone (no zombie dog: a running dog spawned behind you is the cheap scare players do not miss).
+-->
+<configs>
+	<append xpath="/entitygroups">
+		<entitygroup name="nmLoneT1">
+			<e n="zombieBoe"/>
+			<e n="zombieJoe"/>
+			<e n="zombieSteve"/>
+			<e n="zombieTomClark"/>
+			<e n="zombieMoe"/>
+			<e n="zombieYo"/>
+			<e n="zombieBusinessMan"/>
+			<e n="zombieArlene"/>
+			<e n="zombieDarlene"/>
+			<e n="zombieMarlene"/>
+			<e n="zombieNurse"/>
+			<e n="zombieJanitor"/>
+			<e n="zombieLumberjack" p="0.5"/>
+			<e n="zombieBiker" p="0.3"/>
+			<e n="zombieUtilityWorker" p="0.3"/>
+		</entitygroup>
+		<entitygroup name="nmLoneT2">
+			<e n="zombieBoe"/>
+			<e n="zombieJoe"/>
+			<e n="zombieSteve"/>
+			<e n="zombieTomClark"/>
+			<e n="zombieArlene"/>
+			<e n="zombieDarlene"/>
+			<e n="zombieMarlene"/>
+			<e n="zombieNurse"/>
+			<e n="zombieBiker" p="0.5"/>
+			<e n="zombieUtilityWorker" p="0.5"/>
+			<e n="zombieBoeFeral" p="0.4"/>
+			<e n="zombieJoeFeral" p="0.4"/>
+			<e n="zombieSteveFeral" p="0.4"/>
+			<e n="zombieTomClarkFeral" p="0.4"/>
+			<e n="zombieArleneFeral" p="0.4"/>
+			<e n="zombieDarleneFeral" p="0.4"/>
+			<e n="zombieMarleneFeral" p="0.4"/>
+			<e n="zombieNurseFeral" p="0.4"/>
+			<e n="zombieLumberjackFeral" p="0.3"/>
+		</entitygroup>
+		<entitygroup name="nmLoneT3">
+			<e n="zombieBoeFeral"/>
+			<e n="zombieJoeFeral"/>
+			<e n="zombieSteveFeral"/>
+			<e n="zombieTomClarkFeral"/>
+			<e n="zombieMoeFeral"/>
+			<e n="zombieYoFeral"/>
+			<e n="zombieArleneFeral"/>
+			<e n="zombieDarleneFeral"/>
+			<e n="zombieMarleneFeral"/>
+			<e n="zombieNurseFeral"/>
+			<e n="zombieBikerFeral" p="0.5"/>
+			<e n="zombieLumberjackFeral" p="0.5"/>
+			<e n="zombieBoeRadiated" p="0.3"/>
+			<e n="zombieJoeRadiated" p="0.3"/>
+			<e n="zombieArleneRadiated" p="0.3"/>
+			<e n="zombieNurseRadiated" p="0.3"/>
+			<e n="zombieSoldier" p="0.3"/>
+			<e n="zombieMaleHazmat" p="0.3"/>
+		</entitygroup>
+		<entitygroup name="nmLoneT4">
+			<e n="zombieBoeFeral" p="0.5"/>
+			<e n="zombieJoeFeral" p="0.5"/>
+			<e n="zombieArleneFeral" p="0.5"/>
+			<e n="zombieNurseFeral" p="0.5"/>
+			<e n="zombieBikerFeral" p="0.5"/>
+			<e n="zombieBoeRadiated"/>
+			<e n="zombieJoeRadiated"/>
+			<e n="zombieTomClarkRadiated"/>
+			<e n="zombieArleneRadiated"/>
+			<e n="zombieDarleneRadiated"/>
+			<e n="zombieMarleneRadiated"/>
+			<e n="zombieNurseRadiated"/>
+			<e n="zombieSoldierFeral" p="0.5"/>
+			<e n="zombieMaleHazmatRadiated" p="0.5"/>
+		</entitygroup>
+	</append>
+</configs>

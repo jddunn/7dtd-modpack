@@ -1,4 +1,4 @@
-zzzz_CompanionBalance 1.4.0
+zzzz_CompanionBalance 1.5.0
 ===========================
 For 7 Days to Die V3.4.0 with 0-SCore 3.4.34.641, 0-XNPCCore 3.4.06, K9Companion 0.10.12.0,
 DR_EpicDrones 1.5.0, ChaoticBeastmaster 1.3.0 and KitsuneKitchen 1.5.1. Loads late (zzzz_ prefix).
@@ -61,7 +61,7 @@ Zae's Epic Drones (Config/items.xml, buffs.xml, progression.xml)
   (treatment every 8 s, 5 s with the core; +20 max health and +5 armour, +30 and +8 with the core;
   +10% fire rate, +15% with the core). The values above are what applies.
 
-Kitsune Kitchen food (Config/buffs.xml, items.xml)
+Kitsune Kitchen food (Config/buffs.xml, items.xml, Localization.csv)
 - Health regeneration cut to medical-item scale: Feast 1.5 HP/s to 0.25, Hearty 1 to 0.15,
   Herbal Remedy 0.5 to 0.15, Refreshed 0.5 to 0.1.
 - The Feast buff (from Survivor's Feast) lasts 15 minutes instead of 45 (900 s), so it gives
@@ -69,6 +69,15 @@ Kitsune Kitchen food (Config/buffs.xml, items.xml)
 - Food damage resistance is flat armour points: Hearty +1, Spicy +2, Feast +2 (they were +10% /
   +15% / +15% of your whole armour, which together could pass 100%).
 - Herbal Honey Tea cures 5% of an infection (was 15%), like the vanilla honey tea it replaces.
+- Dishes smell like the game's own food when you eat them (Kitsune set them all to 0). Each
+  gets the smell of the vanilla dish it is built on: stews, soups, chowder, gumbo, steak and chicken
+  plates and the breakfast 50 m; Burnt Ends 25 m (like grilled meat); Fox's Hash, Mushroom Omelette
+  and Honey Corn Cake 10 m (like a baked potato or corn bread). For about 90 seconds after you eat,
+  zombies and animals that close can smell you and come to look; under a roof it is a fifth of that.
+  Harvest Pot Pie stays smell-free (it is vanilla's smell-free Ash Chicken Stew under a crust, and its
+  text says so), drinks stay smell-free like the game's own, and the Walker Milkshake still reeks.
+  The tooltip shows each dish's smell. The Kitsune Gumbo's description no longer says it keeps
+  zombies away (Config/Localization.csv): it smells like any gumbo.
 
 Part 2. Edits to the other mods' own settings files
 ---------------------------------------------------
@@ -167,3 +176,7 @@ crafted in the backpack; stray dogs in about 1 of 300 new pine-forest areas (was
 drone guns capped through quality (the XML gun values were display-only); the Medic drone treats
 each person once per 30 s (20 s with its core); Kitsune food armour is flat (+1/+2/+2) and Herbal
 Honey Tea cures 5% infection; bandits hit you for 50% of their weapon's damage; no enemy-mark key.
+
+1.5.0: Kitsune Kitchen dishes smell like the vanilla dishes they are built on (10, 25 or 50 m; they
+had none); Harvest Pot Pie, drinks and the Walker Milkshake unchanged; the Gumbo's text no longer
+promises that it keeps zombies away.

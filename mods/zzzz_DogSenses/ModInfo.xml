@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xml>
+	<Name value="zzzz_DogSenses" />
+	<DisplayName value="Dog's Senses (your dog warns, it never fights more)" />
+	<Description value="Your adopted K9 dog growls and turns toward hostiles you cannot see yet, whines when badly hurt, and gets restless before a blood moon. Sound and body language only: no HUD, no map, no extra damage. Needs K9Companion. See README.txt." />
+	<Author value="7DTD mod pack" />
+	<Version value="1.0.0" />
+	<Website value="" />
+</xml>

@@ -1,0 +1,9 @@
+<configs>
+	<!-- zzzz_DogSenses: the dog's random idle wolf call (SoundRandom wolfroam) every 90-180 s instead of every 12.5-25 s
+	     (EntityAlive.GetSoundRandomTicks = RandomRange(t/2, t); default t 25 s; it only plays with a player within 20 m).
+	     DogSenses.dll also holds it off for 60 s after every cue and while the dog is hurt or downed (soundDelayTicks).
+	     Patched from this modlet because K9Companion's own files are hash-checked. -->
+	<append xpath="/entity_classes/entity_class[@name='k9CompanionTest']">
+		<property name="SoundRandomTime" value="180"/>
+	</append>
+</configs>

@@ -2,11 +2,12 @@
 
 A vanilla-spirit mod pack for **7 Days to Die V3.4.0 (b10)** on Windows (Steam): tense roaming
 hordes, rare dangerous bandits, seven new zombie variants, a weak starter dog that needs looking
-after, richer weather and a cleaner HUD. Companions are deliberately weak, so you still lead the
-fight. It is made for solo players and small groups of friends who want the vanilla game with more
-tension, not an overhaul.
+after and warns you of what you can't see yet, richer weather, darker nights, rare night scares
+that always have a real cause, and a cleaner HUD. Companions are deliberately weak, so you still
+lead the fight. It is made for solo players and small groups of friends who want the vanilla game
+with more tension, not an overhaul.
 
-Pack version **1.3.0** (2026-11-30). What changed: [CHANGELOG.md](CHANGELOG.md).
+Pack version **1.4.0** (2026-11-30). What changed: [CHANGELOG.md](CHANGELOG.md).
 
 This repository does **not** contain other authors' mods. The installer downloads each one from
 its author's official page, checks it is the exact file the pack was built with, applies the
@@ -14,10 +15,13 @@ pack's balance edits and adds the pack's own modlets (in [`mods/`](mods)). That 
 keeps control of their own files, and everyone who uses the pack gets exactly the same versions.
 
 What has been tested: the installer, on an empty `Mods` folder and over an older install of the
-pack, also through the one-click setup (with a local copy of this release before it was
-published), and single-player play with an earlier build. The balance changes of version 1.3.0 have been
-checked against the game's and the mods' files, but not yet in play. Co-op with a second player has
-not been tested, and a dedicated server has only been checked to start with all the mods.
+pack, also through the one-click setup (with a local copy of release 1.3.0 before it was
+published), and single-player play with an earlier build. Version 1.4.0 has been installed into a
+test folder, fresh and over a 1.3.0 install, and a dedicated server started with it. The balance
+changes of 1.3.0 and the new parts of 1.4.0 (night moments, the dog's senses, darker nights) have
+been checked against the game's and the mods' files, but not yet in play. Co-op with a second
+player has not been tested, and a dedicated server has only been checked to start with all the
+mods.
 
 ## Requirements
 
@@ -37,7 +41,7 @@ not been tested, and a dedicated server has only been checked to start with all 
 2. Close the game and double-click the file. If Windows warns that the file came from the internet,
    choose **Run**; on a blue *Windows protected your PC* screen choose **More info > Run anyway**
    (the script is not code-signed). It finds your game through Steam, downloads the pack and about
-   275 MB of mods from their authors' pages, and installs 22 mod folders into the game's `Mods`
+   275 MB of mods from their authors' pages, and installs 25 mod folders into the game's `Mods`
    folder, usually in 2 to 10 minutes. The window stays open at the end with a summary.
 3. In Steam, press **Play** on 7 Days to Die and choose **Launch game without EAC**.
 4. On the main menu choose **Play Game**, stay on the **New Game** tab, set the **Preset** box to
@@ -67,7 +71,7 @@ rights, Windows asks you for them.
    [latest release](https://github.com/jddunn/7dtd-modpack/releases/latest) (or **Code > Download
    ZIP** on this page), and unzip it into a new folder (not into the game's `Mods` folder).
 3. Close the game, then double-click **`Install.bat`**. It finds your game, downloads about 275 MB
-   and installs 22 mod folders into `7 Days To Die\Mods`. If Windows warns that the file came from
+   and installs 25 mod folders into `7 Days To Die\Mods`. If Windows warns that the file came from
    the internet, choose **Run** (on a blue *Windows protected your PC* screen: **More info > Run
    anyway**).
 4. Start the game from Steam and choose **Launch game without EAC**. The mods contain code, so
@@ -89,7 +93,7 @@ Both ways run the same installer (`install.ps1`).
 - If the game is running, it asks you to close it and goes on by itself once you have.
 - If Windows doesn't let your account write to the game's `Mods` folder, it asks Windows for
   administrator rights (choose **Yes**) and finishes in a second window.
-- A good run shows `47 edits applied, 0 not applied` and `Done: 22 mod folders installed.`,
+- A good run shows `47 edits applied, 0 not applied` and `Done: 25 mod folders installed.`,
   followed by a summary: what was installed, how to start the game, update and uninstall. Yellow
   lines are explained under [Troubleshooting](#troubleshooting).
 - It keeps its downloads in `%TEMP%\7dtd-modpack-cache` (about 275 MB), so a re-run doesn't
@@ -104,6 +108,12 @@ Both ways run the same installer (`install.ps1`).
   `Mods` folder are lost. Make them in the `mods` folder of your unzipped copy of this repository
   instead (the one-click setup replaces its own copy on every run, so use the ZIP way for this);
   everyone you play with needs the same files.
+- One of those modlets, `zzzz_DogSenses`, contains a small DLL (`DogSenses.dll`, no Harmony) that
+  the installer copies as it is; it builds nothing. Its source is in
+  [`src/DogSenses`](src/DogSenses). To rebuild it after changing the source (this needs the game
+  with the pack installed, for K9 Companion's DLL; the C# compiler comes with Windows), run
+  `powershell -NoProfile -ExecutionPolicy Bypass -File src\DogSenses\build.ps1` in this folder: it
+  writes `mods\zzzz_DogSenses\DogSenses.dll`. Then run the installer again.
 - Running it again repairs or updates the pack: see [Updating](#updating).
 
 ## Recommended new-game settings
@@ -189,6 +199,27 @@ to its default.
   stray dogs).
 - Max Zombies is not a New Game option in V3.4; WalkerSim 2 uses at most 30% of the game's 64.
 
+### Old-school options (optional)
+
+For more of the early-days feel, change any of these in **Sandbox Options** (New Game tab, or the
+Continue Game tab for a save). If you also paste a settings code, paste it first: a code puts every
+option it doesn't list back to its default.
+
+- **Intro Quest** *No* and **Intro Challenges** *No*: no opening quest to buried supplies and no
+  step-by-step challenges, so you're on your own from the first minute. They only matter for a new
+  character; your dog still comes.
+- **Show Location Info** *Name Only*: places show their name but not their skulls, so you only learn
+  how dangerous a building is once you're inside.
+- **Blood Moon Range** *0 days* (the default; the pack's codes set 2): the horde comes on exactly
+  every 7th night, so you count down the week as in the early game. With 2 it comes every 7-9 days:
+  more surprise and no countdown, though your dog still gets restless the evening before and so
+  gives the day away.
+- For bunker bases: **Zombie Digging** *No* stops zombies digging down to you, but it makes blood
+  moons much easier.
+
+In **Options > Audio** (each player): **Daily Time Allotted** *20%* (the default is 45%) means less
+music and longer silences, so you hear the footsteps, doors and groans.
+
 ## Video settings (each player sets these)
 
 The game saves video settings per Windows user, so the pack can't set them for you. Open
@@ -204,8 +235,11 @@ The game saves video settings per Windows user, so the pack can't set them for y
 Also worth setting (press **Apply** again afterwards):
 
 - **Motion Blur** *Off* (Quality tab).
-- **Brightness** 50% (Display tab). That is neutral: lower values darken nights and interiors and
-  make the game harder, so never use 0%; higher values wash the picture out.
+- **Brightness** 50% (Display tab). The pack makes nights darker on purpose (see
+  [`zzzz_OldSchool`](mods/zzzz_OldSchool/README.txt)) and 50% is the look it was made for. If nights
+  are too dark on your screen, use 55-65%: nights and interiors get lighter, and the whole picture a
+  bit lighter too. Don't go below 50%: darker settings don't make the game harder; below 49% clouds
+  can hide the moon, which actually makes you harder for zombies to see. Never use 0%.
 - With FSR 3: **AA Sharpening** 0.3 (Quality tab).
 - **Resolution** at your screen's native resolution, **Fullscreen** *On* (*Exclusive* if the
   picture tears) and **VSync** *On* for a normal 60 Hz screen (Display tab).
@@ -233,6 +267,11 @@ On a laptop, plug in the charger and set Windows power mode to Best performance.
   yet tested with a second player: if a friend gets no dog, the host presses F1 and runs
   `k9 spawn <playerId>` (`listplayers` shows the ids). Only the host can use the `k9` console
   commands.
+- Night Moments: players within about 60 m of each other share one moment. To switch them off for
+  one player, the host presses F1 and runs `cvar set nmOff 1` (for a friend:
+  `cvar set nmOff 1 -p <playerId>`, read from the game's code and not yet tried with a second
+  player); the game allows the `cvar` command only to the host and admins. Dog's Senses runs on the
+  host; everyone near a dog hears it.
 - Hosting from the game, as above, is the tested setup (so far with one player). A dedicated
   server has only been checked to start with all the mods.
 - Players who stay together share one roaming-zombie cap (WalkerSim 2 splits it between players).
@@ -262,13 +301,16 @@ On a laptop, plug in the charger and set Windows power mode to Best performance.
 | [Zae's Epic Drones](https://7daystodiemods.com/mods/zaes-epic-drones) | 1.5.0 | Zae | Four armed robot drones: late-game helpers on vanilla's Robotics ladder, capped so they stay weak | Vanilla hull; armed drones craft at quality 1 only, utility drones at most quality 2; the Medic drone treats you at most once every 30 s; unlock at Robotics 51 and 76 like vanilla's turret and drone |
 | [Chaotic's Beastmaster](https://7daystodiemods.com/mods/chaotic-beast-master) | 1.3.0 | Chaotic | Bait to distract dangerous animals so you can get away, and pasture animals for food | Taming of combat pets switched off, so no animal army |
 | [AGF HUD Plus, Weekday, Tiny Buffs Pop-Up, Map Plus, Auto Run](https://auroragigglefairy.github.io/) | 6.6.2 / 3.1.4 / 2.0.1 / 1.1.3 / 2.2.1 | AuroraGiggleFairy | A cleaner, readable HUD with the weekday, smaller pop-ups, POI names on the map and auto-run | HUD Plus inventory grid updated for the V3.4 search bar |
-| Kitsune [Foxacary](https://github.com/Kitsune-Den/KitsuneFoxacary), [Kitchen](https://github.com/Kitsune-Den/KitsuneKitchen7D), [Spikes Extended](https://github.com/Kitsune-Den/KitsuneSpikesExtended) | 1.2.3 / 1.5.1 / 1.0.0 | AdaInTheLab (Kitsune Den) | Craftable medical items, recipes and spike traps: more cooking, medicine and trap choices | Food health regeneration cut to medical-item scale; Feast buff 15 minutes (was 45); honey tea cures 5% infection (was 15%); food armour +1-2 points (was +10-15% of your armour) |
+| Kitsune [Foxacary](https://github.com/Kitsune-Den/KitsuneFoxacary), [Kitchen](https://github.com/Kitsune-Den/KitsuneKitchen7D), [Spikes Extended](https://github.com/Kitsune-Den/KitsuneSpikesExtended) | 1.2.3 / 1.5.1 / 1.0.0 | AdaInTheLab (Kitsune Den) | Craftable medical items, recipes and spike traps: more cooking, medicine and trap choices | Food health regeneration cut to medical-item scale; Feast buff 15 minutes (was 45); honey tea cures 5% infection (was 15%); food armour +1-2 points (was +10-15% of your armour); Kitsune dishes smell like the game's own when you eat them (they had no smell) |
 | [`zz_VariantThreats`](mods/zz_VariantThreats/README.txt) (this pack) | 1.1.1 | this pack | 7 zombie variants built from vanilla zombies | |
-| [`zzzz_CompanionBalance`](mods/zzzz_CompanionBalance/README.txt) (this pack) | 1.4.0 | this pack | Keeps every companion weak and healable | |
+| [`zzzz_CompanionBalance`](mods/zzzz_CompanionBalance/README.txt) (this pack) | 1.5.0 | this pack | Keeps every companion weak and healable; Kitsune dishes smell like vanilla food | |
+| [`zzzz_DogSenses`](mods/zzzz_DogSenses/README.txt) (this pack) | 1.0.0 | this pack | Your dog growls at what you can't see yet, whines when hurt and gets restless before a blood moon: information, not firepower | |
+| [`zzzz_NightMoments`](mods/zzzz_NightMoments/README.txt) (this pack) | 1.0.0 | this pack | Some nights one real thing happens: a zombie trails you on the road, one walks into the building you loot, or a crate comes down with a few zombies drawn to it | |
+| [`zzzz_OldSchool`](mods/zzzz_OldSchool/README.txt) (this pack) | 1.0.0 | this pack | Darker nights like the early game: the moon's phase matters and a light is a choice | |
 | [`zzzz_RareHumans`](mods/zzzz_RareHumans/README.txt) (this pack) | 1.1.0 | this pack | Bandits as a rare daytime event with good loot; rare survivors; rabbits and chickens at vanilla rates | |
 | [`zzzz_StarterCompanion`](mods/zzzz_StarterCompanion/README.txt) (this pack) | 1.1.1 | this pack | Start with a stray dog, dog food, a collar and bandages | |
 | [`zzzz_ThreatPriority`](mods/zzzz_ThreatPriority/README.txt) (this pack) | 1.3.0 | this pack | Zombies hunt you first; companions only within a fixed 4 m or when they attack; hostile animals don't hunt zombies; dire wolves as alert as in vanilla | |
-| [`zzzz_WeatherTweaks`](mods/zzzz_WeatherTweaks/README.txt) (this pack) | 1.1.0 | this pack | Turns off horde fog and the wasteland storm's sway and footstep bursts; vanilla storm danger with a countdown; believable heat; readable heat stroke and frostbite | |
+| [`zzzz_WeatherTweaks`](mods/zzzz_WeatherTweaks/README.txt) (this pack) | 1.2.0 | this pack | Turns off horde fog and the wasteland storm's sway and phantom footsteps; vanilla storm danger with a countdown; believable heat; readable heat stroke and frostbite | |
 
 Each of the pack's own modlets has a `README.txt` with every number it changes, from what to what
 and why, and a changelog.
@@ -293,6 +335,11 @@ few lines in other mods' own settings files (every line is in [`patches.json`](p
 
 About 10 seconds after a new character spawns, a stray German Shepherd appears and the chat
 tells you what to do. Adopt it soon.
+
+Once it is yours it also warns you: it turns toward a zombie, a dangerous animal or a bandit you
+haven't seen yet and growls once, whines a few times when it is badly hurt, and gets restless before
+a blood moon. That is information, not extra fighting; it misses things and stays quiet in a fight.
+See [`zzzz_DogSenses/README.txt`](mods/zzzz_DogSenses/README.txt).
 
 - **Adopt:** hold **E** on the dog > *Offer food* > put a can of dog food in > close > *Feed*.
   Three times, 10 seconds apart, then *Adopt*. Hold the collar and right-click the dog.
@@ -349,6 +396,13 @@ one drone as well.
 - When a blood moon starts, every roaming zombie still near you (up to about 100 m) joins the
   horde, on top of the blood moon's own zombies, and keeps coming even if you die that night.
   Build away from towns and roads and clear your surroundings before dusk.
+- Nights are darker than in the plain game, most of all when the moon is thin (nights 4, 11, 18...):
+  a light shows you the way and shows the zombies where you are.
+- Some nights something real happens, at most one a night and never two nights in a row: a zombie
+  trails you on a road, one walks into the building you are looting (a door it reaches opens, even a
+  locked one, and the building's lamps may go out for half a minute), or a supply crate comes down
+  in the dark with a few zombies drawn to it. Never in a land claim. See
+  [`zzzz_NightMoments/README.txt`](mods/zzzz_NightMoments/README.txt).
 
 ## Keeping your game healthy
 
@@ -444,5 +498,5 @@ modlets also lists its changes at the end of its `README.txt`.
 Every third-party mod belongs to its author and keeps its own licence or terms; please support the
 authors on their pages (links in [What's in the pack](#whats-in-the-pack)). This repository holds
 none of their files: the installer downloads them from those pages. The pack's own files (the
-modlets in `mods/`, the installer scripts, `manifest.json`, `patches.json` and the docs) are
-released under the [MIT licence](LICENSE).
+modlets in `mods/` and their source in `src/`, the installer scripts, `manifest.json`,
+`patches.json` and the docs) are released under the [MIT licence](LICENSE).

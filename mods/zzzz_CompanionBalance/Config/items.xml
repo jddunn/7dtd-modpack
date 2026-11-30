@@ -30,4 +30,16 @@
 	<set xpath="/items/item[@name='drinkKKHerbalHoneyTea']/effect_group/triggered_effect[@cvar='$buffInfectionAddCurePerc']/@value">5</set>
 	<set xpath="/items/item[@name='drinkKKHerbalHoneyTea']/effect_group/display_value[@name='dCureInfection']/@value">.05</set>
 
+	<!-- Kitsune Kitchen dishes smell like the game's own food when eaten. Every dish set SmellUse 0 (ItemActionEat reads it from
+	     Action0), so a hot meal eaten outside never drew zombies, while the vanilla dishes they copy smell 10-50 m. Each dish gets
+	     the smell of the vanilla dish it is built on (its Extends base: baked potato 10; meat stew, vegetable stew, steak and potato
+	     and gumbo 50), except Burnt Ends, a meat dish built on the baked potato: 25 like grilled and charred meat. Harvest Pot Pie
+	     stays 0: it is Ash Chicken Stew under a crust (0 in vanilla) and its description says it smells of nothing else.
+	     dSmellUse is the tooltip line. Drinks stay 0 like every vanilla drink; the Walker Milkshake keeps its 100. -->
+	<set xpath="/items/item[@name='foodKKFoxHash' or @name='foodKKMushroomOmelette' or @name='foodKKHoneyCornCake']/property[@class='Action0']/property[@name='SmellUse']/@value">10</set>
+	<set xpath="/items/item[@name='foodKKFoxHash' or @name='foodKKMushroomOmelette' or @name='foodKKHoneyCornCake']/effect_group/display_value[@name='dSmellUse']/@value">10</set>
+	<set xpath="/items/item[@name='foodKKBurntEnds']/property[@class='Action0']/property[@name='SmellUse']/@value">25</set>
+	<set xpath="/items/item[@name='foodKKBurntEnds']/effect_group/display_value[@name='dSmellUse']/@value">25</set>
+	<set xpath="/items/item[@name='foodKKForagersBroth' or @name='foodKKPumpkinSoup' or @name='foodKKKitsuneUdon' or @name='foodKKCountryFriedSteak' or @name='foodKKFoxBreakfast' or @name='foodKKWastelandChowder' or @name='foodKKHotHoneyChicken' or @name='foodKKHuntersBounty' or @name='foodKKScavengerStirFry' or @name='foodKKKitsuneGumbo' or @name='foodKKSurvivorsFeast']/property[@class='Action0']/property[@name='SmellUse']/@value">50</set>
+	<set xpath="/items/item[@name='foodKKForagersBroth' or @name='foodKKPumpkinSoup' or @name='foodKKKitsuneUdon' or @name='foodKKCountryFriedSteak' or @name='foodKKFoxBreakfast' or @name='foodKKWastelandChowder' or @name='foodKKHotHoneyChicken' or @name='foodKKHuntersBounty' or @name='foodKKScavengerStirFry' or @name='foodKKKitsuneGumbo' or @name='foodKKSurvivorsFeast']/effect_group/display_value[@name='dSmellUse']/@value">50</set>
 </configs>
