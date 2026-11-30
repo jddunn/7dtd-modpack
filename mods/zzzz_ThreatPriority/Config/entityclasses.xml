@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-	zzzz_ThreatPriority - target choice of every humanoid zombie (they all inherit zombieTemplateMale's AITarget).
+	zzzz_ThreatPriority - target choice of every humanoid zombie (zombieTemplateMale, plus 0-XNPCCore's zombieRegularTemplate below).
 
 	How the game picks (EAISetNearestEntityAsTarget.FindTarget, Assembly-CSharp V3.4): for each listed class
 	"Class,hearDist,seeDist" it looks for visible entities of that class within seeDist (0 = the zombie's normal
@@ -18,6 +18,8 @@
 	- A dog in combat mode that bites a zombie pulls it onto itself through K9's own code (up to 8 m, 12 m once
 	  bitten), past this rule; "Go passive" on the dog's wheel avoids that.
 	- ApproachAndAttackTarget already allows EntityAnimal targets.
+	- 1.3.0: wolves, mountain lions, bears and boars no longer seek out zombies (see the sets at the end); dire wolves get
+	  vanilla senses and the vanilla 25 s chase limit.
 -->
 <configs>
 	<set xpath="/entity_classes/entity_class[@name='zombieTemplateMale']/property[@name='AITarget']/@value">
@@ -26,4 +28,26 @@
 		SetNearestCorpseAsTarget flags=edible|
 		SetNearestEntityAsTarget class=EntityPlayer,0,0,EntityBandit,0,-10,EntityNPC,0,-4,EntityAnimal,0,-4|
 	</set>
+	<!-- 0-XNPCCore's own zombies (the zombieFemaleTutorial family) take their AI from its zombieRegularTemplate. -->
+	<set xpath="/entity_classes/entity_class[@name='zombieRegularTemplate']/property[@name='AITarget']/@value">
+		SetAsTargetIfHurt class=EntityPlayer,EntityBandit,EntityEnemyAnimal,EntityNPC,EntityAnimal|
+		BlockingTargetTask|
+		SetNearestCorpseAsTarget flags=edible|
+		SetNearestEntityAsTarget class=EntityPlayer,0,0,EntityBandit,0,-10,EntityNPC,0,-4,EntityAnimal,0,-4|
+	</set>
+
+	<!-- Hostile animals do not go looking for zombies: WalkerSim2 spawns them inside zombie groups, where the NPC mod's zombie
+	     targets (the wolf: any zombie within its full 20 m sight) made them maul their own group on arrival. They still fight
+	     back against what hurts them (wolves and lions as before; bears again unfiltered, as in vanilla), and K9's own code still
+	     turns a bitten animal on the dog. The NPC mod's EntityNPC entries are kept. animalBearSmall inherits the bear's list;
+	     animalBoar is the only child still using animalTemplateHostile's AITarget-4. -->
+	<set xpath="/entity_classes/entity_class[@name='animalWolf']/property[@name='AITarget-3']/@data">class=EntityPlayer,14,8,EntityAnimalStag,0,0,EntityNPC,0,0,EntityBandit,0,0</set>
+	<set xpath="/entity_classes/entity_class[@name='animalMountainLion']/property[@name='AITarget-3']/@data">class=EntityPlayer,14,9,EntityAnimalStag,0,0,EntityNPC,0,0,EntityBandit,0,0</set>
+	<set xpath="/entity_classes/entity_class[@name='animalBear']/property[@name='AITarget']/@value">SetAsTargetIfHurt|BlockingTargetTask|SetNearestCorpseAsTarget flags=edible|SetNearestEntityAsTarget class=EntityPlayer,13,9,EntityBandit,0,-6,EntityAnimalStag,0,0,EntityNPC,0,0|</set>
+	<set xpath="/entity_classes/entity_class[@name='animalTemplateHostile']/property[@name='AITarget-4']/@data">class=EntityPlayer,20,15,EntityNPC,0,0,EntityBandit,0,0</set>
+
+	<!-- Dire wolf: vanilla senses (hears you at 28 m, sees you at 20 m; the NPC mod had 16 / 10) and the vanilla 25 s chase limit
+	     on players (the NPC mod's 0 meant it never gave up). NPC entries kept. -->
+	<set xpath="/entity_classes/entity_class[@name='animalDireWolf']/property[@name='AITarget']/@value">SetAsTargetIfHurt class=EntityPlayer,EntityBandit,EntityNPC,EntityEnemyAnimal|BlockingTargetTask|SetNearestCorpseAsTarget flags=edible|SetNearestEntityAsTarget class=EntityPlayer,28,20,EntityNPC,0,0,EntityBandit,0,-8,EntityAnimalStag,0,0|</set>
+	<set xpath="/entity_classes/entity_class[@name='animalDireWolf']/property[@name='AITask']/@value">BreakBlock|DestroyArea|Territorial|ApproachDistraction|ApproachAndAttackTarget class=EntityPlayer,25,EntityBandit,20,EntityNPC,25,EntityAnimalStag,30|ApproachSpot|Look|Wander|</set>
 </configs>

@@ -1,17 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-	Zae's Epic Drones unlocked all four drones at Robotics 15. Vanilla unlocks its stationary turret at 51 and the
-	follower drone these replace at 76. Utility drones (Medic, Builder) now unlock at 51 and the armed ones (Shadow,
-	Assault) and their ammo at 76, with quality tiers spread over the levels above. Robots still start early through
-	vanilla's Junk Sledge (Robotics 11).
+	Zae's Epic Drones unlocked all four drones at Robotics 15. Vanilla unlocks its stationary turret at 51 and the follower drone
+	these replace at 76. Utility drones (Medic, Builder) now unlock at 51 and the armed ones (Shadow, Assault) and their ammo at
+	76. Robots still start early through vanilla's Junk Sledge (Robotics 11).
+	Quality is the only gun stat XML can change: PersonalDrones.dll computes damage, fire rate and range from the drone's role,
+	quality and core (DroneRoles.Damage / Interval / Range) and never reads the items' EntityDamage, RoundsPerMinute or MaxRange.
+	So the armed drones craft at quality 1 only (CraftingTier +0 at every level), and the utility drones at quality 1 from Robotics
+	51 and quality 2 from 55 to 100 (a 2-point level list is one range, so it does not drop back to quality 1 above the last
+	level, which the old 55-75 list did from Robotics 76).
 -->
 <configs>
 	<set xpath="/progression/crafting_skills/crafting_skill[@name='craftingRobotics']/effect_group/passive_effect[@name='RecipeTagUnlocked'][@tags='drPersonalMedicDrone,drModMedicCore' or @tags='drPersonalBuilderDrone,drModBuilderCore']/@level">51,100</set>
-	<set xpath="/progression/crafting_skills/crafting_skill[@name='craftingRobotics']/effect_group/passive_effect[@name='CraftingTier'][@tags='drPersonalMedicDrone' or @tags='drPersonalBuilderDrone']/@level">55,60,65,70,75</set>
-	<set xpath="/progression/crafting_skills/crafting_skill[@name='craftingRobotics']/display_entry[@item='drPersonalMedicDrone' or @item='drPersonalBuilderDrone']/@unlock_level">51,55,60,65,70,75</set>
+	<set xpath="/progression/crafting_skills/crafting_skill[@name='craftingRobotics']/effect_group/passive_effect[@name='CraftingTier'][@tags='drPersonalMedicDrone' or @tags='drPersonalBuilderDrone']/@level">55,100</set>
+	<set xpath="/progression/crafting_skills/crafting_skill[@name='craftingRobotics']/effect_group/passive_effect[@name='CraftingTier'][@tags='drPersonalMedicDrone' or @tags='drPersonalBuilderDrone']/@value">1,1</set>
+	<set xpath="/progression/crafting_skills/crafting_skill[@name='craftingRobotics']/display_entry[@item='drPersonalMedicDrone' or @item='drPersonalBuilderDrone']/@unlock_level">51,55</set>
 	<set xpath="/progression/crafting_skills/crafting_skill[@name='craftingRobotics']/display_entry[@item='drModMedicCore' or @item='drModBuilderCore']/@unlock_level">51</set>
 	<set xpath="/progression/crafting_skills/crafting_skill[@name='craftingRobotics']/effect_group/passive_effect[@name='RecipeTagUnlocked'][@tags='drPersonalGunnerDrone,drModShadowCore' or @tags='drPersonalAssaultDrone,drModAssaultCore' or starts-with(@tags,'drAmmo')]/@level">76,100</set>
 	<set xpath="/progression/crafting_skills/crafting_skill[@name='craftingRobotics']/effect_group/passive_effect[@name='CraftingTier'][@tags='drPersonalGunnerDrone' or @tags='drPersonalAssaultDrone']/@level">80,85,90,95,100</set>
-	<set xpath="/progression/crafting_skills/crafting_skill[@name='craftingRobotics']/display_entry[@item='drPersonalGunnerDrone' or @item='drPersonalAssaultDrone']/@unlock_level">76,80,85,90,95,100</set>
+	<set xpath="/progression/crafting_skills/crafting_skill[@name='craftingRobotics']/effect_group/passive_effect[@name='CraftingTier'][@tags='drPersonalGunnerDrone' or @tags='drPersonalAssaultDrone']/@value">0,0,0,0,0</set>
+	<set xpath="/progression/crafting_skills/crafting_skill[@name='craftingRobotics']/display_entry[@item='drPersonalGunnerDrone' or @item='drPersonalAssaultDrone']/@unlock_level">76</set>
 	<set xpath="/progression/crafting_skills/crafting_skill[@name='craftingRobotics']/display_entry[@item='drModShadowCore' or @item='drModAssaultCore' or starts-with(@item,'drAmmo')]/@unlock_level">76</set>
 </configs>

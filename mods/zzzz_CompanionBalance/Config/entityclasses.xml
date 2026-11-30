@@ -26,7 +26,7 @@
 	<!-- Only active while the animal carries the mod's companion cvar (chaoticCompanion above 0), so wild animals
 	     keep their vanilla stats. Entity classes inherit effect groups: coyote and mountain lion extend
 	     animalWolf, the small bear extends animalBear, so the child groups below only add the difference.
-	     Health numbers assume PetHealthScale=0.5 in ChaoticBeastmaster.cfg (see README.txt). -->
+	     Inactive while taming is off (MaxOwnedPets 0). Health numbers assume PetHealthScale=0.5, set in patches.json. -->
 	<append xpath="/entity_classes/entity_class[@name='animalWolf']">
 		<effect_group name="CompanionBalance tamed pet">
 			<requirement name="CVarCompare" cvar="chaoticCompanion" operation="GT" value="0"/>
@@ -66,5 +66,21 @@
 	     starts fights within about 6 m; K9 always defends you against zombies within 4.5 m. -->
 	<set xpath="/entity_classes/entity_class[@name='k9CompanionTest']/effect_group[@name='K9 Test Stats']/passive_effect[@name='HealthMax']/@value">100</set>
 	<set xpath="/entity_classes/entity_class[@name='k9CompanionTest']/property[@name='SightRange']/@value">6</set>
+
+	<!-- K9 dog: zombies hit it at full strength. K9's code cuts humanoid-zombie hits on the dog to ceil(hit x 0.65)
+	     (K9Rules.IncomingCombatDamage). +54% DamageModifier against the k9companion tag cancels that after the game's
+	     integer truncation and K9's round-up: 10 -> 15 -> 10, 20 -> 30 -> 20, 40 -> 61 -> 40. K9 vests and Guarding still
+	     soften zombie hits. zombieRegularTemplate also carries 0-XNPCCore's human NPCs, hence the zombie-tag requirement. -->
+	<append xpath="/entity_classes/entity_class[@name='zombieTemplateMale']">
+		<effect_group name="CompanionBalance zombie vs dog">
+			<passive_effect name="DamageModifier" operation="perc_add" value="0.54" tags="k9companion"/>
+		</effect_group>
+	</append>
+	<append xpath="/entity_classes/entity_class[@name='zombieRegularTemplate']">
+		<effect_group name="CompanionBalance zombie vs dog">
+			<requirement name="EntityTagCompare" tags="zombie"/>
+			<passive_effect name="DamageModifier" operation="perc_add" value="0.54" tags="k9companion"/>
+		</effect_group>
+	</append>
 
 </configs>

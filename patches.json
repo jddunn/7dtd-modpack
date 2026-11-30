@@ -1,5 +1,5 @@
 {
- "note": "Literal line edits applied by install.ps1 to the authors' own files after download. find/replace are whole trimmed lines; expect = occurrences in the version this pack was tested with.",
+ "note": "Literal line edits applied by install.ps1 to the authors' own files after download. find/replace are whole trimmed lines; expect = occurrences in the version this pack was tested with (0 = already the wanted value there; kept for older versions and older installs).",
  "patches": [
   {
    "file": "0-XNPCCore/Config/Settings.xml",
@@ -23,7 +23,7 @@
    "file": "0-XNPCCore/Config/Settings.xml",
    "find": "<DamagePerLevel>0.02</DamagePerLevel>",
    "replace": "<DamagePerLevel>0.01</DamagePerLevel>",
-   "expect": 1
+   "expect": 0
   },
   {
    "file": "0-XNPCCore/Config/Settings.xml",
@@ -93,9 +93,9 @@
   },
   {
    "file": "0-XNPCCore/Config/Settings.xml",
-   "find": "<PlayerDamage>0.5</PlayerDamage>",
-   "replace": "<PlayerDamage>0.7</PlayerDamage>",
-   "expect": 1
+   "find": "<PlayerDamage>0.7</PlayerDamage>",
+   "replace": "<PlayerDamage>0.5</PlayerDamage>",
+   "expect": 0
   },
   {
    "file": "0-XNPCCore/Config/Settings.xml",
@@ -160,8 +160,14 @@
   {
    "file": "WalkerSim2/WalkerSim.xml",
    "find": "<MaxSpawnedZombies>75%</MaxSpawnedZombies>",
-   "replace": "<MaxSpawnedZombies>50%</MaxSpawnedZombies>",
+   "replace": "<MaxSpawnedZombies>30%</MaxSpawnedZombies>",
    "expect": 1
+  },
+  {
+   "file": "WalkerSim2/WalkerSim.xml",
+   "find": "<MaxSpawnedZombies>50%</MaxSpawnedZombies>",
+   "replace": "<MaxSpawnedZombies>30%</MaxSpawnedZombies>",
+   "expect": 0
   },
   {
    "file": "WalkerSim2/WalkerSim.xml",
@@ -257,6 +263,24 @@
    "file": "AtmosphericWeather/Config.json",
    "find": "\"EnableCameraRoll\": true",
    "replace": "\"EnableCameraRoll\": false",
+   "expect": 1
+  },
+  {
+   "file": "0-XNPCCore/Config/Settings.xml",
+   "find": "<PartyMaxMembers>8</PartyMaxMembers>",
+   "replace": "<PartyMaxMembers>1</PartyMaxMembers>",
+   "expect": 1
+  },
+  {
+   "file": "0-XNPCCore/Config/Settings.xml",
+   "find": "<KeepAreaLoadedMax>-1</KeepAreaLoadedMax>",
+   "replace": "<KeepAreaLoadedMax>0</KeepAreaLoadedMax>",
+   "expect": 1
+  },
+  {
+   "file": "0-XNPCCore/Config/modconfig.xml",
+   "find": "<MarkKey>Mouse2</MarkKey>",
+   "replace": "<MarkKey>None</MarkKey>",
    "expect": 1
   }
  ]

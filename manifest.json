@@ -40,7 +40,7 @@
    "folder": "K9Companion",
    "name": "K9 Companion",
    "version": "0.10.12.0",
-   "author": "K9 Companion author",
+   "author": "K9 Companion Project",
    "category": "Dog companion",
    "homepage": "https://7daystodiemods.com/mods/k9-companion",
    "source": {
@@ -102,7 +102,7 @@
    "folder": "AtmosphericWeather",
    "name": "Atmospheric Weather",
    "version": "6.2.0",
-   "author": "Atmospheric Weather author",
+   "author": "scamer2000",
    "category": "Weather and atmosphere",
    "homepage": "https://7daystodiemods.com/mods/atmospheric-weather",
    "source": {
@@ -204,7 +204,7 @@
    "folder": "KitsuneFoxacary",
    "name": "KitsuneFoxacary",
    "version": "1.2.3",
-   "author": "Kitsune Den",
+   "author": "AdaInTheLab (Kitsune Den)",
    "category": "Content: Medical items",
    "homepage": "https://github.com/Kitsune-Den/KitsuneFoxacary",
    "source": {
@@ -218,7 +218,7 @@
    "folder": "KitsuneKitchen",
    "name": "KitsuneKitchen",
    "version": "1.5.1",
-   "author": "Kitsune Den",
+   "author": "AdaInTheLab (Kitsune Den)",
    "category": "Content: Cooking recipes",
    "homepage": "https://github.com/Kitsune-Den/KitsuneKitchen7D",
    "source": {
@@ -232,7 +232,7 @@
    "folder": "KitsuneSpikesExtended",
    "name": "KitsuneSpikesExtended",
    "version": "1.0.0",
-   "author": "Kitsune Den",
+   "author": "AdaInTheLab (Kitsune Den)",
    "category": "Content: Spike traps",
    "homepage": "https://github.com/Kitsune-Den/KitsuneSpikesExtended",
    "source": {

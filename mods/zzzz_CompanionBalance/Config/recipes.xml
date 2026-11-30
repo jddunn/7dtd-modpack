@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configs>
+	<!-- K9 Dog Bed: crafted in the backpack from day 1 (still 20 cloth, 10 leather), like the vanilla bedroll, so a hurt dog
+	     can rest at home: K9 heals it 1 HP every 5 s at its own bed with no threat near (EntityK9Companion.CareTick).
+	     It needed a workbench (craftingWorkstations 10). -->
+	<removeattribute xpath="/recipes/recipe[@name='k9DogBed']/@craft_area"/>
+</configs>

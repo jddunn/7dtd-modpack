@@ -15,11 +15,40 @@
 	<set xpath="/buffs/buff[@name='drDroneAssaultSupport']/effect_group/passive_effect[@name='RoundsPerMinute']/@value">0.05</set>
 	<set xpath="/buffs/buff[@name='drDroneAssaultSupportPlus']/effect_group/passive_effect[@name='RoundsPerMinute']/@value">0.1</set>
 
-	<!-- Kitsune Kitchen health regeneration down to medical-item scale (durations, stamina and resist unchanged):
-	     Feast 1.5 HP/s for 45 min (4050 HP) to 0.25 (675 HP); Hearty 1 to 0.15; Herbal Remedy 0.5 to 0.15; Refreshed 0.5 to 0.1. -->
+	<!-- Kitsune Kitchen health regeneration down to medical-item scale (stamina and resist unchanged):
+	     Feast 1.5 HP/s to 0.25; Hearty 1 to 0.15; Herbal Remedy 0.5 to 0.15; Refreshed 0.5 to 0.1. -->
 	<set xpath="/buffs/buff[@name='buffKKFeast']/effect_group/passive_effect[@name='HealthChangeOT']/@value">0.25</set>
 	<set xpath="/buffs/buff[@name='buffKKHearty']/effect_group/passive_effect[@name='HealthChangeOT']/@value">0.15</set>
 	<set xpath="/buffs/buff[@name='buffKKHerbalRemedy']/effect_group/passive_effect[@name='HealthChangeOT']/@value">0.15</set>
 	<set xpath="/buffs/buff[@name='buffKKRefreshed']/effect_group/passive_effect[@name='HealthChangeOT']/@value">0.1</set>
+
+	<!-- Kitsune Kitchen Feast ("Well Fed", from Survivor's Feast): 45 min (2700 s) down to 15 min (900 s), so 225 HP of
+	     regeneration in all instead of 675. Each KK buff only replaces itself, so one meal's regeneration and resist no
+	     longer outlast every vanilla food or medical effect. Other KK durations unchanged; the buff text names no duration. -->
+	<set xpath="/buffs/buff[@name='buffKKFeast']/duration/@value">900</set>
+
+	<!-- K9 dog heal budget. K9 heals the dog 8 HP per tick (12 with its medical pack) while vanilla buffHealHealth drains the
+	     item's pool by only 2, so items healed the dog 4x (6x) their value. Draining 2 more on the dog only makes it 2x (3x):
+	     cloth bandage about 24 HP, first aid bandage about 64, first aid kit about 360. Players have no k9companion tag. -->
+	<append xpath="/buffs/buff[@name='buffHealHealth']">
+		<effect_group name="CompanionBalance dog heal budget">
+			<requirement name="EntityTagCompare" tags="k9companion"/>
+			<requirement name="CVarCompare" cvar="medicalRegHealthAmount" operation="GT" value="0"/>
+			<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar="medicalRegHealthAmount" operation="subtract" value="2"/>
+		</effect_group>
+	</append>
+
+	<!-- Zae's Epic Drones Medic drone: each person can be treated once every 30 s (20 s with its core) instead of 8 s (5 s).
+	     PersonalDrones.dll DroneMedicine.TryTreat skips a patient carrying one of these buffs. Heal amounts unchanged. -->
+	<set xpath="/buffs/buff[@name='drDroneTreatmentCooldown']/duration/@value">30</set>
+	<set xpath="/buffs/buff[@name='drDroneTreatmentCooldownPlus']/duration/@value">20</set>
+
+	<!-- Kitsune Kitchen damage resistance as flat armour points, like vanilla plating and set bonuses: Hearty +1, Spicy +2, Feast +2.
+	     They were perc_add .10 / .15 / .15, which multiplied the whole armour rating by up to 1.40 and could pass 100%
+	     (Equipment.CalcDamage absorbs round(damage x rating / 100) with no cap). -->
+	<setattribute xpath="/buffs/buff[@name='buffKKHearty' or @name='buffKKSpicy' or @name='buffKKFeast']/effect_group/passive_effect[@name='PhysicalDamageResist']" name="operation">base_add</setattribute>
+	<set xpath="/buffs/buff[@name='buffKKHearty']/effect_group/passive_effect[@name='PhysicalDamageResist']/@value">1</set>
+	<set xpath="/buffs/buff[@name='buffKKSpicy']/effect_group/passive_effect[@name='PhysicalDamageResist']/@value">2</set>
+	<set xpath="/buffs/buff[@name='buffKKFeast']/effect_group/passive_effect[@name='PhysicalDamageResist']/@value">2</set>
 
 </configs>

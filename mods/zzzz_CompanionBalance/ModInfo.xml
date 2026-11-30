@@ -2,8 +2,8 @@
 <xml>
 	<Name value="zzzz_CompanionBalance" />
 	<DisplayName value="Companion Balance (hired survivors, pets, drones)" />
-	<Description value="Retunes NPCCore hires, Chaotic's Beastmaster pets, K9 Companion and Zae's Epic Drones so companions help but never carry the fight. Loads last. See README.txt." />
-	<Author value="Local balance patch" />
-	<Version value="1.2.0" />
+	<Description value="Retunes NPCCore hires, Chaotic's Beastmaster pets, K9 Companion and Zae's Epic Drones so companions help but never carry the fight, and cuts Kitsune Kitchen food regeneration. Loads after the mods it retunes. See README.txt." />
+	<Author value="7DTD mod pack" />
+	<Version value="1.4.0" />
 	<Website value="" />
 </xml>

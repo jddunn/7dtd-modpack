@@ -2,9 +2,10 @@
 <!--
 	K9 Companion spawned an adoptable stray German Shepherd in every biome, and K9 has no limit on dogs per player,
 	so the starter dog would soon have company. Strays now appear only in the pine forest, and rarely (see
-	entitygroups.xml), as a safety net in case the starter dog is lost before you adopt it.
+	entitygroups.xml), as a safety net in case the starter dog is lost before you adopt it. Each pine-forest area rolls once every
+	21 days (unadopted strays never despawn, so they would pile up).
 -->
 <configs>
 	<remove xpath="/spawning/biome[@name!='pine_forest']/spawn[@id='k9wild01']"/>
-	<set xpath="/spawning/biome[@name='pine_forest']/spawn[@id='k9wild01']/@respawndelay">7</set>
+	<set xpath="/spawning/biome[@name='pine_forest']/spawn[@id='k9wild01']/@respawndelay">21</set>
 </configs>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-	zz_VariantThreats 1.1.0 - adds the variants to vanilla V3.4 entity groups.
+	zz_VariantThreats 1.1.1 - adds the variants to vanilla V3.4 entity groups.
 	Vanilla format: <entitygroup name="..."><e n="class" p="weight"/></entitygroup> (p defaults to 1).
 	All patches are plain appends of <e> lines, so they do not depend on the order of other mods
 	(0-XNPCCore appends its own <e> lines to several of the same groups).

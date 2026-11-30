@@ -2,10 +2,110 @@
 <!--
 	Wasteland storm: keep the tint, blur, phantom footsteps, slow and damage that carry the tension, but drop the
 	"drunk" camera sway (every ~17 s outdoors) and thin the in-head geiger clicks from a 25% roll per second
-	(about 15 a minute, indoors too) to 8% (about 5 a minute).
+	(about 15 a minute) to 8% (about 5 a minute). The game removes a weather buff whenever the player has any roof
+	overhead (EntityPlayerLocal.WeatherBuffUpdate), so everything in a storm buff happens outdoors only.
 	Atmospheric Weather's wind camera roll is switched off separately, in its Config.json (see patches.json).
 -->
 <configs>
 	<remove xpath="/buffs/buff[@name='buffWasteland_Storm']//triggered_effect[@action='AddBuff'][@buff='buffWastelandDizzy']"/>
 	<set xpath="/buffs/buff[@name='buffWasteland_Storm']//triggered_effect[@sound='buff_geiger_counter']/requirement[@name='RandomRoll']/@value">8</set>
+
+	<!-- Storms kill again, as in vanilla. Atmospheric Weather replaced vanilla's storm stages (get under a roof within 30 s x
+	     (1 + clothing insulation 0-4), then -2 HP a second, -4 in the wasteland, halved by the biome badge or its smoothie) with
+	     chip damage. This puts the vanilla rule back on AW's four storm buffs, shows them with vanilla's "Seek shelter!" text and
+	     a countdown, and restores vanilla's storm loot bonus. The buff only exists outdoors, so time outside is forgiven from
+	     buffStatusCheck02 (every 2.217 s): 3 s per second out of the storm, as vanilla's Recover01 did. -->
+	<set xpath="/buffs/buff[@name='buffBurnt_Storm' or @name='buffDesert_Storm' or @name='buffSnow_Storm' or @name='buffWasteland_Storm']/@hidden">false</set>
+	<append xpath="/buffs/buff[@name='buffBurnt_Storm' or @name='buffDesert_Storm' or @name='buffSnow_Storm' or @name='buffWasteland_Storm']">
+		<display_value value=".packStormLeft"/>
+		<display_value_format value="time"/>
+		<effect_group name="packStormExposure">
+			<requirement name="!IsSheltered"/>
+			<requirement name="!HasBuff" buff="god"/>
+			<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar=".packStormOut" operation="add" value="1"/>
+			<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar=".packStormGrace" operation="set" value="@.insulationTotal"/>
+			<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar=".packStormGrace" operation="add" value="1"/>
+			<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar=".packStormGrace" operation="multiply" value="30"/>
+			<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar=".packStormLeft" operation="set" value="@.packStormGrace"/>
+			<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar=".packStormLeft" operation="subtract" value="@.packStormOut"/>
+			<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar=".packStormLeft" operation="set" value="0">
+				<requirement name="CVarCompare" cvar=".packStormLeft" operation="LT" value="0"/>
+			</triggered_effect>
+		</effect_group>
+		<effect_group name="packStormLoot">
+			<passive_effect name="LootDropProb" operation="perc_add" value="5"/>
+		</effect_group>
+	</append>
+	<append xpath="/buffs/buff[@name='buffBurnt_Storm']">
+		<effect_group name="packStormDamage">
+			<requirement name="!IsSheltered"/>
+			<requirement name="!HasBuff" buff="god"/>
+			<requirement name="CVarCompare" cvar=".packStormOut" operation="GT" value="@.packStormGrace"/>
+			<triggered_effect trigger="onSelfBuffUpdate" action="AddHealth" health="-2"><requirement name="!HasBuff" buff="buffBurnt_Hazard_Over,buffBurntSmoothieRun"/></triggered_effect>
+			<triggered_effect trigger="onSelfBuffUpdate" action="AddHealth" health="-1"><requirement name="HasBuff" buff="buffBurnt_Hazard_Over"/></triggered_effect>
+			<triggered_effect trigger="onSelfBuffUpdate" action="AddHealth" health="-1"><requirement name="HasBuff" buff="buffBurntSmoothieRun"/></triggered_effect>
+			<triggered_effect trigger="onSelfBuffUpdate" action="PlaySound" sound="player#painsm"/>
+		</effect_group>
+	</append>
+	<append xpath="/buffs/buff[@name='buffDesert_Storm']">
+		<effect_group name="packStormDamage">
+			<requirement name="!IsSheltered"/>
+			<requirement name="!HasBuff" buff="god"/>
+			<requirement name="CVarCompare" cvar=".packStormOut" operation="GT" value="@.packStormGrace"/>
+			<triggered_effect trigger="onSelfBuffUpdate" action="AddHealth" health="-2"><requirement name="!HasBuff" buff="buffDesert_Hazard_Over,buffOasisSmoothieRun"/></triggered_effect>
+			<triggered_effect trigger="onSelfBuffUpdate" action="AddHealth" health="-1"><requirement name="HasBuff" buff="buffDesert_Hazard_Over"/></triggered_effect>
+			<triggered_effect trigger="onSelfBuffUpdate" action="AddHealth" health="-1"><requirement name="HasBuff" buff="buffOasisSmoothieRun"/></triggered_effect>
+			<triggered_effect trigger="onSelfBuffUpdate" action="PlaySound" sound="player#painsm"/>
+		</effect_group>
+	</append>
+	<append xpath="/buffs/buff[@name='buffSnow_Storm']">
+		<effect_group name="packStormDamage">
+			<requirement name="!IsSheltered"/>
+			<requirement name="!HasBuff" buff="god"/>
+			<requirement name="CVarCompare" cvar=".packStormOut" operation="GT" value="@.packStormGrace"/>
+			<triggered_effect trigger="onSelfBuffUpdate" action="AddHealth" health="-2"><requirement name="!HasBuff" buff="buffSnow_Hazard_Over,buffFrostbiteSmoothieRun"/></triggered_effect>
+			<triggered_effect trigger="onSelfBuffUpdate" action="AddHealth" health="-1"><requirement name="HasBuff" buff="buffSnow_Hazard_Over"/></triggered_effect>
+			<triggered_effect trigger="onSelfBuffUpdate" action="AddHealth" health="-1"><requirement name="HasBuff" buff="buffFrostbiteSmoothieRun"/></triggered_effect>
+			<triggered_effect trigger="onSelfBuffUpdate" action="PlaySound" sound="player#painsm"/>
+		</effect_group>
+	</append>
+	<append xpath="/buffs/buff[@name='buffWasteland_Storm']">
+		<effect_group name="packStormDamage">
+			<requirement name="!IsSheltered"/>
+			<requirement name="!HasBuff" buff="god"/>
+			<requirement name="CVarCompare" cvar=".packStormOut" operation="GT" value="@.packStormGrace"/>
+			<triggered_effect trigger="onSelfBuffUpdate" action="AddHealth" health="-4"><requirement name="!HasBuff" buff="buffWasteland_Hazard_Over,buffAtomicSmoothieRun"/></triggered_effect>
+			<triggered_effect trigger="onSelfBuffUpdate" action="AddHealth" health="-2"><requirement name="HasBuff" buff="buffWasteland_Hazard_Over"/></triggered_effect>
+			<triggered_effect trigger="onSelfBuffUpdate" action="AddHealth" health="-2"><requirement name="HasBuff" buff="buffAtomicSmoothieRun"/></triggered_effect>
+			<triggered_effect trigger="onSelfBuffUpdate" action="PlaySound" sound="player#painsm"/>
+		</effect_group>
+	</append>
+	<append xpath="/buffs/buff[@name='buffStatusCheck02']">
+		<effect_group name="packStormRecover">
+			<requirement name="!HasBuff" buff="buffBurnt_Storm,buffDesert_Storm,buffSnow_Storm,buffWasteland_Storm"/>
+			<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar=".packStormOut" operation="subtract" value="6.65">
+				<requirement name="CVarCompare" cvar=".packStormOut" operation="GT" value="0"/>
+			</triggered_effect>
+			<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar=".packStormOut" operation="set" value="0">
+				<requirement name="CVarCompare" cvar=".packStormOut" operation="LT" value="0"/>
+			</triggered_effect>
+		</effect_group>
+		<effect_group name="packStormDeathReset">
+			<triggered_effect trigger="onSelfDied" action="ModifyCVar" cvar=".packStormOut" operation="set" value="0"/>
+		</effect_group>
+	</append>
+
+	<!-- Phantom footsteps: every RandomRoll with seed_type Random in one buff update reads the same number (RandomRoll.IsValid seeds
+	     from Environment.TickCount), so the 20 in-head footsteps fired together about once every 100 s, one of them a sound that does
+	     not exist (barehvystep). Keep one crawler step on the top 1% of the roll, which never coincides with the geiger click (0-8),
+	     the -1 HP tick (0-5) or the blur (0-3). -->
+	<remove xpath="/buffs/buff[@name='buffWasteland_Storm']//triggered_effect[@action='PlaySound'][@play_in_head='true'][@sound!='buff_geiger_counter'][@sound!='crawlerstepgravel']"/>
+	<set xpath="/buffs/buff[@name='buffWasteland_Storm']//triggered_effect[@action='PlaySound'][@sound='crawlerstepgravel']/requirement[@name='RandomRoll']/@operation">GTE</set>
+	<set xpath="/buffs/buff[@name='buffWasteland_Storm']//triggered_effect[@action='PlaySound'][@sound='crawlerstepgravel']/requirement[@name='RandomRoll']/@value">99</set>
+
+	<!-- Atmospheric Weather's heat stroke and frostbite were hidden buffs with no text: show them with their cures (Localization.csv),
+	     and warn about them in the vanilla Sweltering and Freezing texts (new keys, so the vanilla ones stay intact). -->
+	<set xpath="/buffs/buff[@name='buffHeatStroke' or @name='buffFrostbite']/@hidden">false</set>
+	<set xpath="/buffs/buff[@name='buffElementSweltering']/@description_key">buffElementSwelteringPackDesc</set>
+	<set xpath="/buffs/buff[@name='buffElementFreezing']/@description_key">buffElementFreezingPackDesc</set>
 </configs>

@@ -7,4 +7,30 @@
 -->
 <configs>
 	<set xpath="/worldgeneration/biomes/biome[@name='wasteland']/weather[@name='horde_fog']/@prob">0</set>
+
+	<!-- Storm length. The game runs the storm phase for about twice the XML duration (BiomeWeather.ServerTimeUpdate adds
+	     RandomRange(d - d/8, d + d/8) to d): AW's 2.9-6.1 gave 5.8-12.2 in-game hours, 10-19% of the time. Duration 2 gives about
+	     4 hours every 40-60 hours, about 7% of the time, inside vanilla's 6.9-8.9%. The pine-forest storm has no buff and is untouched. -->
+	<set xpath="/worldgeneration/biomes/biome/weather[@name='storm'][@buff]/@duration">2</set>
+
+	<!-- Believable heat. AW ran the desert at 135-155 F (heat waves to 200 F) and the wasteland up to 150-200 F, so a player without
+	     AW's T2/T3 clothing was Sweltering even indoors and got heat stroke while sheltering. Caps: burnt forest 80-100 F, desert
+	     105-115 F (heat waves 115-125), wasteland 60-105 F (hot spells 105-115); storms back to vanilla-like values. The desert's blood-moon weather keeps AW's 130 F.
+	     AW's cold desert (48 F) and snow (-20 F) nights are kept. -->
+	<set xpath="/worldgeneration/biomes/biome[@name='desert']/weather/Temperature[@range='135,155']/@range">105,115</set>
+	<set xpath="/worldgeneration/biomes/biome[@name='desert']/weather/Temperature[@range='105,125']/@range">100,115</set>
+	<set xpath="/worldgeneration/biomes/biome[@name='desert']/weather[@name='hot']/Temperature/@range">115,125</set>
+	<set xpath="/worldgeneration/biomes/biome[@name='desert']/weather[@name='storm']/Temperature/@range">100,110</set>
+	<set xpath="/worldgeneration/biomes/biome[@name='desert']/weather[@name='fogalt']/Temperature/@range">100,115</set>
+	<set xpath="/worldgeneration/biomes/biome[@name='burnt_forest']/weather[@name='storm']/Temperature/@range">85,99</set>
+	<set xpath="/worldgeneration/biomes/biome[@name='burnt_forest']/weather/Temperature[@range='100,120']/@range">80,100</set>
+	<set xpath="/worldgeneration/biomes/biome[@name='burnt_forest']/weather/Temperature[@range='90,120']/@range">80,100</set>
+	<set xpath="/worldgeneration/biomes/biome[@name='burnt_forest' or @name='wasteland']/weather[@name='dry_thunderstorm']/Temperature/@range">95,110</set>
+	<set xpath="/worldgeneration/biomes/biome[@name='burnt_forest' or @name='wasteland']/weather[@name='bloodMoon']/Temperature/@range">90,90</set>
+	<set xpath="/worldgeneration/biomes/biome[@name='wasteland']/weather/Temperature[@range='50,150']/@range">60,105</set>
+	<set xpath="/worldgeneration/biomes/biome[@name='wasteland']/weather[@name='hot']/Temperature/@range">105,115</set>
+	<set xpath="/worldgeneration/biomes/biome[@name='wasteland']/weather[@name='storm']/Temperature/@range">33,99</set>
+	<set xpath="/worldgeneration/biomes/biome[@name='wasteland']/weather[@name='toxic_rain']/Temperature/@range">75,110</set>
+	<set xpath="/worldgeneration/biomes/biome[@name='wasteland']/weather[@name='fog']/Temperature/@range">70,105</set>
+	<set xpath="/worldgeneration/biomes/biome[@name='wasteland']/weather[@name='fogalt']/Temperature/@range">60,105</set>
 </configs>

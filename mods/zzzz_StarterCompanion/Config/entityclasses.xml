@@ -12,7 +12,7 @@
 <configs>
 	<append xpath="/entity_classes/entity_class[@name='playerMale']">
 		<effect_group name="Starter Companion">
-			<triggered_effect trigger="onSelfFirstSpawn" action="CallGameEvent" event="starter_companion_dog"/>
+			<triggered_effect trigger="onSelfFirstSpawn" action="CallGameEvent" event="starter_companion_dog" allow_client_call="true"/>
 		</effect_group>
 	</append>
 

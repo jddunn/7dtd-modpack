@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- K9 strays: 1 real entry against 24 "none", so a pine-forest area rolls a stray dog 4% of the time, once a week. -->
+<!-- K9 strays: 1 real entry against 400 "none". K9 lets half of the allowed rolls through (K9WildPolicy.Allows) and the game
+     redraws a result that repeats the previous biome roll up to 3 times (EntityGroups.GetRandomFromGroup), so a new
+     pine-forest area gets a stray about 0.3% of the time (it was about 5.4% with 24 "none"), once every 3 weeks per area. -->
 <configs>
-	<append xpath="/entitygroups/entitygroup[@name='K9WildCompanions']"><e n="none" p="24"/></append>
+	<append xpath="/entitygroups/entitygroup[@name='K9WildCompanions']"><e n="none" p="400"/></append>
 </configs>

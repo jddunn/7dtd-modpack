@@ -7,34 +7,39 @@
 	is an enemy (EntityGroups.IsEnemyGroup checks entry 0). 0-XNPCCore's bandit groups start with a bandit,
 	so with WalkerSim2 no bandit would ever spawn in the open world. These groups start with a rabbit at a
 	near-zero weight, so the line counts as non-enemy and still spawns, while almost every real result is
-	a bandit. Rates per roll (one roll per biome area every 3 in-game days, daytime only, see spawning.xml):
+	a bandit. The game redraws a result that repeats the previous biome roll up to 3 times
+	(EntityGroups.GetRandomFromGroup), and with WalkerSim2 that previous roll is almost always "none", so the
+	"none" weights are about 2.8 times what the rates alone imply. Real rates per roll (one roll per biome
+	area every 3 in-game days, daytime only, see spawning.xml):
 	  tier 1 (one melee bandit)               0.4 %
 	  tier 2 (gunman plus 1-2 mates)          0.4 %
 	  tier 3 (gunman plus 1-2 mates)          0.6 %
-	Survivors (hireable) get a large "none" weight: 1.5 % per roll down to 0.25 %.
+	Survivors (hireable): about 0.25 % per roll (NPCCore's own groups: about 1.5 %). Rabbits and chickens
+	(WildGameForest) get +80 "none" for the same reason: they came about twice as often as in vanilla.
 -->
 <configs>
 	<append xpath="/entitygroups">
 		<entitygroup name="rhBanditAmbushT1">
 			<e n="animalRabbit" p="0.01"/>
 			<e n="npcSdcsBanditMelee" p="1"/>
-			<e n="none" p="249"/>
+			<e n="none" p="700"/>
 		</entitygroup>
 		<entitygroup name="rhBanditAmbushT2">
 			<e n="animalRabbit" p="0.01"/>
 			<e n="npcSdcsBanditMaleT2" p="0.5"/>
 			<e n="npcSdcsBanditFemaleT2" p="0.5"/>
-			<e n="none" p="249"/>
+			<e n="none" p="700"/>
 		</entitygroup>
 		<entitygroup name="rhBanditAmbushT3">
 			<e n="animalRabbit" p="0.01"/>
 			<e n="npcSdcsBanditMaleT3" p="0.75"/>
 			<e n="npcSdcsBanditFemaleT3" p="0.75"/>
-			<e n="none" p="248.5"/>
+			<e n="none" p="699"/>
 		</entitygroup>
 	</append>
 
-	<append xpath="/entitygroups/entitygroup[@name='npcSdcsSurvivorGroupT1']"><e n="none" p="1000"/></append>
-	<append xpath="/entitygroups/entitygroup[@name='npcSdcsSurvivorGroupT2']"><e n="none" p="1000"/></append>
-	<append xpath="/entitygroups/entitygroup[@name='npcSdcsSurvivorGroupT3']"><e n="none" p="1000"/></append>
+	<append xpath="/entitygroups/entitygroup[@name='npcSdcsSurvivorGroupT1']"><e n="none" p="3100"/></append>
+	<append xpath="/entitygroups/entitygroup[@name='npcSdcsSurvivorGroupT2']"><e n="none" p="3100"/></append>
+	<append xpath="/entitygroups/entitygroup[@name='npcSdcsSurvivorGroupT3']"><e n="none" p="3100"/></append>
+	<append xpath="/entitygroups/entitygroup[@name='WildGameForest']"><e n="none" p="80"/></append>
 </configs>

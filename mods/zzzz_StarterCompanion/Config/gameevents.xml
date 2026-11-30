@@ -25,16 +25,18 @@
 				<property name="max_distance" value="6" />
 				<property name="spawn_type" value="Position" />
 				<property name="is_aggressive" value="false" />
+				<!-- attack_target defaults to true (event-enemy setup that aims the spawn at the player); a companion needs false. -->
+				<property name="attack_target" value="false" />
 			</action>
 
 			<action class="AddChatMessage">
-				<property name="phase" value="1" />
+				<property name="phase" value="2" />
 				<property name="text" value="[c8a96e]A stray German Shepherd found you.[-] Hold E on the dog: Offer food, put a can of dog food in, close the window, choose Feed. Do it 3 times (10 s apart), then Adopt. Hold the collar and right-click the dog to put it on." />
 			</action>
 
 			<action class="AddChatMessage">
-				<property name="phase" value="1" />
-				<property name="text" value="[c8a96e]Keep it alive:[-] hold a bandage or first aid item and right-click the dog to heal or revive it. Its wheel has Follow, Stay, Guard and Go passive. Tip: a fighting dog pulls the zombies it bites onto itself; choose Go passive to sneak." />
+				<property name="phase" value="2" />
+				<property name="text" value="[c8a96e]Adopt it soon:[-] a stray can't be bandaged. Once it is yours, hold a bandage or first aid item and right-click it to heal or revive it. Its wheel has Follow, Stay, Guard and Go passive; a fighting dog pulls the zombies it bites onto itself, so go passive to sneak." />
 			</action>
 		</action_sequence>
 	</append>

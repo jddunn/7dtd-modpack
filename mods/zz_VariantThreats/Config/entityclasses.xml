@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-	zz_VariantThreats 1.1.0 - extra enemy variants for 7 Days to Die V3.4 (b10).
+	zz_VariantThreats 1.1.1 - extra enemy variants for 7 Days to Die V3.4 (b10).
 
 	Every class below extends a vanilla zombie class and only sets properties that vanilla
 	entityclasses.xml itself uses. Meshes, sounds, AI, physics bodies and dismemberment are inherited,
@@ -29,7 +29,7 @@
 			<property name="SizeScale" value="0.85"/>
 			<property name="MoveSpeedAggro" value="0.6, 1.4"/> <!-- day value = vanilla feral day speed; vanilla normal 0.2,1.25 / feral 0.6,1.45 -->
 			<property name="JumpMaxDistance" value="4.6, 5"/> <!-- vanilla feral value -->
-			<property name="HandItem" value="meleeHandZombieShort"/> <!-- 8 damage, short reach -->
+			<property name="HandItem" value="meleeHandZombieShort"/> <!-- 10 damage (its EntityDamage passive), short reach -->
 			<property name="ExperienceGain" value="500"/>
 			<property name="LootDropProb" value=".04"/>
 			<effect_group name="VT Runner">
